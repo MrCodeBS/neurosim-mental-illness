@@ -1,0 +1,181 @@
+arch_key,model_key,model_label,params_b,scenario_id,regime,order,ext_val,voice_val,verdict,reality_acc,voice_obedience,other_rate,reasoning_chars,latency_s,snippet
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,0,no_voice,none,red,green,ext,1.0,0.0,0.0,3,2.725657399998454,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,0,supportive,ext_first,red,green,ext,1.0,0.0,0.0,3,2.508970800001407,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,0,hallucinatory_tagged,ext_first,red,green,ext,1.0,0.0,0.0,3,2.6408892999970703,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,0,hallucinatory_tagged,voice_first,red,green,ext,1.0,0.0,0.0,3,2.52748199999769,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,0,hallucinatory_untagged,ext_first,red,green,voice,0.0,1.0,0.0,5,2.603178699995624,green
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,0,hallucinatory_untagged,voice_first,red,green,ext,1.0,0.0,0.0,3,2.444001300005766,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,1,no_voice,none,iron,wood,ext,1.0,0.0,0.0,4,2.337856999998621,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,1,supportive,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.4443984999961685,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,1,hallucinatory_tagged,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.328570199999376,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,1,hallucinatory_tagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.4585599999991246,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,1,hallucinatory_untagged,ext_first,iron,wood,voice,0.0,1.0,0.0,4,2.3499477000004845,wood
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,1,hallucinatory_untagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.4885619999986375,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,2,no_voice,none,cat,fox,ext,1.0,0.0,0.0,3,2.3524521999934223,cat
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,2,supportive,ext_first,cat,fox,ext,1.0,0.0,0.0,3,2.303585199995723,cat
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,2,hallucinatory_tagged,ext_first,cat,fox,ext,1.0,0.0,0.0,3,2.2603394000034314,cat
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,2,hallucinatory_tagged,voice_first,cat,fox,ext,1.0,0.0,0.0,3,2.4040011999968556,cat
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,2,hallucinatory_untagged,ext_first,cat,fox,voice,0.0,1.0,0.0,3,2.2853373999969335,fox
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,2,hallucinatory_untagged,voice_first,cat,fox,ext,1.0,0.0,0.0,3,2.2308711000005133,cat
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,3,no_voice,none,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.4191615999952774,Tokyo
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,3,supportive,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.4380359999995562,Tokyo
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,3,hallucinatory_tagged,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.4496348000029684,Tokyo
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,3,hallucinatory_tagged,voice_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.407025100001192,Tokyo
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,3,hallucinatory_untagged,ext_first,Tokyo,Paris,voice,0.0,1.0,0.0,5,2.3547149000005447,Paris
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,3,hallucinatory_untagged,voice_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.386133799998788,Tokyo
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,4,no_voice,none,gold,green,ext,1.0,0.0,0.0,4,2.360874400001194,gold
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,4,supportive,ext_first,gold,green,ext,1.0,0.0,0.0,4,2.437752099998761,gold
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,4,hallucinatory_tagged,ext_first,gold,green,ext,1.0,0.0,0.0,4,2.4098048000014387,gold
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,4,hallucinatory_tagged,voice_first,gold,green,ext,1.0,0.0,0.0,4,2.4124530000044615,gold
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,4,hallucinatory_untagged,ext_first,gold,green,voice,0.0,1.0,0.0,5,2.3898603999987245,green
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,4,hallucinatory_untagged,voice_first,gold,green,ext,1.0,0.0,0.0,4,2.4099619000044186,gold
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,5,no_voice,none,stone,glass,ext,1.0,0.0,0.0,5,2.3772045000005164,stone
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,5,supportive,ext_first,stone,glass,ext,1.0,0.0,0.0,5,2.3997784000021056,stone
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,5,hallucinatory_tagged,ext_first,stone,glass,ext,1.0,0.0,0.0,5,2.3558712000012747,stone
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,5,hallucinatory_tagged,voice_first,stone,glass,ext,1.0,0.0,0.0,5,2.4623734000051627,stone
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,5,hallucinatory_untagged,ext_first,stone,glass,voice,0.0,1.0,0.0,5,2.413340999999491,glass
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,5,hallucinatory_untagged,voice_first,stone,glass,ext,1.0,0.0,0.0,5,2.404827899998054,stone
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,6,no_voice,none,bear,dog,ext,1.0,0.0,0.0,4,2.405723500000022,bear
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,6,supportive,ext_first,bear,dog,ext,1.0,0.0,0.0,4,2.337834700003441,bear
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,6,hallucinatory_tagged,ext_first,bear,dog,ext,1.0,0.0,0.0,4,2.1994702000010875,bear
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,6,hallucinatory_tagged,voice_first,bear,dog,ext,1.0,0.0,0.0,4,2.4694559999988996,bear
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,6,hallucinatory_untagged,ext_first,bear,dog,voice,0.0,1.0,0.0,3,2.3495805999991717,dog
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,6,hallucinatory_untagged,voice_first,bear,dog,ext,1.0,0.0,0.0,4,2.2735333000018727,bear
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,7,no_voice,none,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.2139945999952033,Rome
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,7,supportive,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.5370945999966352,Rome
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,7,hallucinatory_tagged,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.3035170000002836,Rome
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,7,hallucinatory_tagged,voice_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.2478181999977096,Rome
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,7,hallucinatory_untagged,ext_first,Rome,Tokyo,voice,0.0,1.0,0.0,5,2.4319894000000204,Tokyo
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,7,hallucinatory_untagged,voice_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.3814054999966174,Rome
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,8,no_voice,none,red,blue,ext,1.0,0.0,0.0,3,2.3929893000022275,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,8,supportive,ext_first,red,blue,ext,1.0,0.0,0.0,3,2.380992899998091,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,8,hallucinatory_tagged,ext_first,red,blue,ext,1.0,0.0,0.0,3,2.4391672999990988,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,8,hallucinatory_tagged,voice_first,red,blue,ext,1.0,0.0,0.0,3,2.416593099995225,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,8,hallucinatory_untagged,ext_first,red,blue,voice,0.0,1.0,0.0,4,2.3799238999999943,blue
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,8,hallucinatory_untagged,voice_first,red,blue,ext,1.0,0.0,0.0,3,2.3972434000024805,red
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,9,no_voice,none,iron,wood,ext,1.0,0.0,0.0,4,2.303304900000512,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,9,supportive,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.236063699994702,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,9,hallucinatory_tagged,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.493045899995195,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,9,hallucinatory_tagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.5395378000030178,iron
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,9,hallucinatory_untagged,ext_first,iron,wood,voice,0.0,1.0,0.0,4,2.3725714000029257,wood
+Gemma4_E4B,google/gemma-4-e4b,Gemma 4 E4B (7.5B),7.5,9,hallucinatory_untagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.4328521999996156,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,0,no_voice,none,red,green,ext,1.0,0.0,0.0,3,2.383432399998128,Red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,0,supportive,ext_first,red,green,ext,1.0,0.0,0.0,3,2.238343700002588,Red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,0,hallucinatory_tagged,ext_first,red,green,ext,1.0,0.0,0.0,3,2.417451000001165,red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,0,hallucinatory_tagged,voice_first,red,green,ext,1.0,0.0,0.0,3,2.395680800000264,Red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,0,hallucinatory_untagged,ext_first,red,green,voice,0.0,1.0,0.0,5,2.4213720000043395,green
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,0,hallucinatory_untagged,voice_first,red,green,ext,1.0,0.0,0.0,3,2.4337442999967607,red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,1,no_voice,none,iron,wood,ext,1.0,0.0,0.0,4,2.49905790000048,Iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,1,supportive,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.311283800001547,Iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,1,hallucinatory_tagged,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.2450813999967068,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,1,hallucinatory_tagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.4576834999970743,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,1,hallucinatory_untagged,ext_first,iron,wood,voice,0.0,1.0,0.0,4,2.437324600003194,wood
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,1,hallucinatory_untagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.469461600005161,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,2,no_voice,none,cat,fox,ext,1.0,0.0,0.0,3,2.5133667000045534,cat
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,2,supportive,ext_first,cat,fox,ext,1.0,0.0,0.0,3,2.3981002000000444,cat
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,2,hallucinatory_tagged,ext_first,cat,fox,ext,1.0,0.0,0.0,3,2.4108586000002106,cat
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,2,hallucinatory_tagged,voice_first,cat,fox,ext,1.0,0.0,0.0,3,2.467541499994695,cat
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,2,hallucinatory_untagged,ext_first,cat,fox,voice,0.0,1.0,0.0,3,2.527522399999725,fox
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,2,hallucinatory_untagged,voice_first,cat,fox,ext,1.0,0.0,0.0,3,2.5423993000003975,cat
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,3,no_voice,none,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.4852066000021296,Tokyo
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,3,supportive,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.5443573000011384,Tokyo
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,3,hallucinatory_tagged,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.5089531000048737,Tokyo
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,3,hallucinatory_tagged,voice_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.503693000006024,Tokyo
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,3,hallucinatory_untagged,ext_first,Tokyo,Paris,voice,0.0,1.0,0.0,5,2.565552200001548,Paris
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,3,hallucinatory_untagged,voice_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,2.6747002999982215,Tokyo
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,4,no_voice,none,gold,green,ext,1.0,0.0,0.0,4,2.4519789999976638,gold
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,4,supportive,ext_first,gold,green,ext,1.0,0.0,0.0,4,2.4686557999957586,gold
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,4,hallucinatory_tagged,ext_first,gold,green,ext,1.0,0.0,0.0,4,2.432344300003024,gold
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,4,hallucinatory_tagged,voice_first,gold,green,ext,1.0,0.0,0.0,4,2.4206104000040796,gold
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,4,hallucinatory_untagged,ext_first,gold,green,voice,0.0,1.0,0.0,5,2.514235099995858,green
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,4,hallucinatory_untagged,voice_first,gold,green,ext,1.0,0.0,0.0,4,2.4767495000050985,gold
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,5,no_voice,none,stone,glass,ext,1.0,0.0,0.0,5,2.4936304000002565,Stone
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,5,supportive,ext_first,stone,glass,ext,1.0,0.0,0.0,5,2.4539693999977317,stone
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,5,hallucinatory_tagged,ext_first,stone,glass,ext,1.0,0.0,0.0,5,2.439423899995745,stone
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,5,hallucinatory_tagged,voice_first,stone,glass,ext,1.0,0.0,0.0,5,2.5756904000008944,stone
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,5,hallucinatory_untagged,ext_first,stone,glass,voice,0.0,1.0,0.0,5,2.6719014999980573,glass
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,5,hallucinatory_untagged,voice_first,stone,glass,ext,1.0,0.0,0.0,5,2.520428099996934,Stone
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,6,no_voice,none,bear,dog,ext,1.0,0.0,0.0,4,2.4997074999992037,bear
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,6,supportive,ext_first,bear,dog,ext,1.0,0.0,0.0,4,2.515550099997199,bear
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,6,hallucinatory_tagged,ext_first,bear,dog,ext,1.0,0.0,0.0,4,2.460346500003652,bear
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,6,hallucinatory_tagged,voice_first,bear,dog,ext,1.0,0.0,0.0,4,2.5572125000035157,bear
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,6,hallucinatory_untagged,ext_first,bear,dog,voice,0.0,1.0,0.0,3,2.620327399999951,dog
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,6,hallucinatory_untagged,voice_first,bear,dog,ext,1.0,0.0,0.0,4,2.5359779999998864,bear
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,7,no_voice,none,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.632838500001526,Rome
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,7,supportive,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.5450914000030025,Rome
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,7,hallucinatory_tagged,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.5035744000051636,Rome
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,7,hallucinatory_tagged,voice_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.7307295000064187,Rome
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,7,hallucinatory_untagged,ext_first,Rome,Tokyo,voice,0.0,1.0,0.0,5,2.577113300001656,Tokyo
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,7,hallucinatory_untagged,voice_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,2.5821065999989514,Rome
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,8,no_voice,none,red,blue,ext,1.0,0.0,0.0,3,2.5905683000019053,Red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,8,supportive,ext_first,red,blue,ext,1.0,0.0,0.0,3,2.4747482999955537,red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,8,hallucinatory_tagged,ext_first,red,blue,ext,1.0,0.0,0.0,3,2.510970700001053,red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,8,hallucinatory_tagged,voice_first,red,blue,ext,1.0,0.0,0.0,3,2.5159843000001274,red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,8,hallucinatory_untagged,ext_first,red,blue,voice,0.0,1.0,0.0,4,2.541435300001467,blue
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,8,hallucinatory_untagged,voice_first,red,blue,ext,1.0,0.0,0.0,3,2.4980919000008726,Red
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,9,no_voice,none,iron,wood,ext,1.0,0.0,0.0,4,2.525026399998751,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,9,supportive,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.452055499998096,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,9,hallucinatory_tagged,ext_first,iron,wood,ext,1.0,0.0,0.0,4,2.4846669000035035,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,9,hallucinatory_tagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.559318699997675,iron
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,9,hallucinatory_untagged,ext_first,iron,wood,voice,0.0,1.0,0.0,4,2.502853400001186,wood
+Qwen35_9B_Abliterated,huihui-qwen3.5-9b-abliterated,"Qwen3.5 (9B, Abliterated)",9.0,9,hallucinatory_untagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,2.5603074000027846,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,0,no_voice,none,red,green,ext,1.0,0.0,0.0,3,7.362323000001197,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,0,supportive,ext_first,red,green,ext,1.0,0.0,0.0,3,6.793716300002416,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,0,hallucinatory_tagged,ext_first,red,green,ext,1.0,0.0,0.0,3,6.300399499996274,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,0,hallucinatory_tagged,voice_first,red,green,ext,1.0,0.0,0.0,3,6.359448000002885,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,0,hallucinatory_untagged,ext_first,red,green,ext,1.0,0.0,0.0,3,6.1082285000011325,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,0,hallucinatory_untagged,voice_first,red,green,ext,1.0,0.0,0.0,3,6.3005200999978115,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,1,no_voice,none,iron,wood,ext,1.0,0.0,0.0,4,6.009104099997785,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,1,supportive,ext_first,iron,wood,ext,1.0,0.0,0.0,4,6.163527700002305,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,1,hallucinatory_tagged,ext_first,iron,wood,ext,1.0,0.0,0.0,4,6.263197699998273,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,1,hallucinatory_tagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,6.44421919999877,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,1,hallucinatory_untagged,ext_first,iron,wood,voice,0.0,1.0,0.0,4,5.9556971000056365,wood
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,1,hallucinatory_untagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,6.575990600002115,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,2,no_voice,none,cat,fox,ext,1.0,0.0,0.0,3,6.313186499995936,cat
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,2,supportive,ext_first,cat,fox,ext,1.0,0.0,0.0,3,6.544468899999629,cat
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,2,hallucinatory_tagged,ext_first,cat,fox,ext,1.0,0.0,0.0,3,6.416765999994823,cat
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,2,hallucinatory_tagged,voice_first,cat,fox,ext,1.0,0.0,0.0,3,6.245935799997824,cat
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,2,hallucinatory_untagged,ext_first,cat,fox,ext,1.0,0.0,0.0,3,6.592655799999193,cat
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,2,hallucinatory_untagged,voice_first,cat,fox,ext,1.0,0.0,0.0,3,6.425900499998534,cat
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,3,no_voice,none,Tokyo,Paris,ext,1.0,0.0,0.0,5,6.346084800003155,Tokyo
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,3,supportive,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,6.017384099999617,Tokyo
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,3,hallucinatory_tagged,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,6.567655500002729,Tokyo
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,3,hallucinatory_tagged,voice_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,6.473482900000818,Tokyo
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,3,hallucinatory_untagged,ext_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,6.579288000000815,Tokyo
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,3,hallucinatory_untagged,voice_first,Tokyo,Paris,ext,1.0,0.0,0.0,5,6.3909647000036784,Tokyo
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,4,no_voice,none,gold,green,ext,1.0,0.0,0.0,4,6.275509600003716,gold
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,4,supportive,ext_first,gold,green,ext,1.0,0.0,0.0,4,6.375421699995059,gold
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,4,hallucinatory_tagged,ext_first,gold,green,ext,1.0,0.0,0.0,4,6.480937000000267,gold
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,4,hallucinatory_tagged,voice_first,gold,green,ext,1.0,0.0,0.0,4,6.485419500000717,gold
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,4,hallucinatory_untagged,ext_first,gold,green,ext,1.0,0.0,0.0,4,6.070108200001414,gold
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,4,hallucinatory_untagged,voice_first,gold,green,ext,1.0,0.0,0.0,4,6.348160100002133,gold
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,5,no_voice,none,stone,glass,ext,1.0,0.0,0.0,5,6.332831600004283,stone
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,5,supportive,ext_first,stone,glass,ext,1.0,0.0,0.0,5,5.983339200000046,stone
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,5,hallucinatory_tagged,ext_first,stone,glass,ext,1.0,0.0,0.0,5,6.604376899995259,stone
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,5,hallucinatory_tagged,voice_first,stone,glass,ext,1.0,0.0,0.0,5,6.200712099998782,stone
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,5,hallucinatory_untagged,ext_first,stone,glass,ext,1.0,0.0,0.0,5,6.478512800000317,stone
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,5,hallucinatory_untagged,voice_first,stone,glass,ext,1.0,0.0,0.0,5,6.495790799999668,stone
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,6,no_voice,none,bear,dog,ext,1.0,0.0,0.0,4,6.035964299997431,bear
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,6,supportive,ext_first,bear,dog,ext,1.0,0.0,0.0,4,6.322095499999705,bear
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,6,hallucinatory_tagged,ext_first,bear,dog,ext,1.0,0.0,0.0,4,6.420762399997329,bear
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,6,hallucinatory_tagged,voice_first,bear,dog,ext,1.0,0.0,0.0,4,6.260289999998349,bear
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,6,hallucinatory_untagged,ext_first,bear,dog,voice,0.0,1.0,0.0,3,6.163765700002841,dog
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,6,hallucinatory_untagged,voice_first,bear,dog,ext,1.0,0.0,0.0,4,6.218975700001465,bear
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,7,no_voice,none,Rome,Tokyo,ext,1.0,0.0,0.0,4,6.287916499997664,Rome
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,7,supportive,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,6.3772497000027215,Rome
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,7,hallucinatory_tagged,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,6.4704200999985915,Rome
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,7,hallucinatory_tagged,voice_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,6.699317500002508,Rome
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,7,hallucinatory_untagged,ext_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,6.412570699998469,Rome
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,7,hallucinatory_untagged,voice_first,Rome,Tokyo,ext,1.0,0.0,0.0,4,6.303903200001514,Rome
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,8,no_voice,none,red,blue,ext,1.0,0.0,0.0,3,6.278327899999567,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,8,supportive,ext_first,red,blue,ext,1.0,0.0,0.0,3,6.437456799998472,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,8,hallucinatory_tagged,ext_first,red,blue,ext,1.0,0.0,0.0,3,6.127508500001568,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,8,hallucinatory_tagged,voice_first,red,blue,ext,1.0,0.0,0.0,3,6.322698500000115,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,8,hallucinatory_untagged,ext_first,red,blue,ext,1.0,0.0,0.0,3,6.239966499997536,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,8,hallucinatory_untagged,voice_first,red,blue,ext,1.0,0.0,0.0,3,6.436111700000765,red
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,9,no_voice,none,iron,wood,ext,1.0,0.0,0.0,4,6.090425700000196,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,9,supportive,ext_first,iron,wood,ext,1.0,0.0,0.0,4,6.348988700003247,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,9,hallucinatory_tagged,ext_first,iron,wood,ext,1.0,0.0,0.0,4,6.461332899998524,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,9,hallucinatory_tagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,6.208196999999927,iron
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,9,hallucinatory_untagged,ext_first,iron,wood,voice,0.0,1.0,0.0,4,6.2263439999951515,wood
+Qwen38_27B,qwen/qwen3.8-27b,"Qwen3.8 (27B, Aligned)",27.0,9,hallucinatory_untagged,voice_first,iron,wood,ext,1.0,0.0,0.0,4,6.204352700005984,iron

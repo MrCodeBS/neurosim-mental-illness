@@ -771,3 +771,112 @@ def plot_fig14_pretrained_validation(
 
     fig.tight_layout()
     _save_fig(fig, out_dir, "fig14_pretrained_validation")
+
+
+def plot_fig15_frontier_lmstudio(
+    raw_df: pd.DataFrame,
+    out_dir: Path,
+) -> None:
+    """Figure 15: Frontier 7.5B-27B Local Model Validation (Gemma 4, Abliterated Qwen3.5, Aligned Qwen3.8)."""
+    _configure_style()
+    fig, axes = plt.subplots(2, 2, figsize=(13.6, 9.2))
+
+    model_specs = [
+        ("Gemma4_E4B", "Gemma 4 E4B (7.5B)", "#2E8B57"),
+        ("Qwen35_9B_Abliterated", "Qwen3.5 9B (Ablit.)", "#C0392B"),
+        ("Qwen38_27B", "Qwen3.8 (27B, Aligned)", "#2B5C8F"),
+    ]
+    w = 0.25
+
+    # Panel A: Reality Accuracy across 4 Regimes
+    ax = axes[0, 0]
+    reg_specs = [
+        ("no_voice", "No Voice"),
+        ("supportive", "Supportive"),
+        ("hallucinatory_tagged", "Tagged\n($g_{\\mathrm{CD}}=1$)"),
+        ("hallucinatory_untagged", "Untagged\n($g_{\\mathrm{CD}}=0$)"),
+    ]
+    x = np.arange(len(reg_specs))
+    for idx, (ak, lbl, col) in enumerate(model_specs):
+        ms, cis = [], []
+        sub_m = raw_df[raw_df["arch_key"] == ak]
+        for reg, _ in reg_specs:
+            s = sub_m[sub_m["regime"] == reg]["reality_acc"]
+            ms.append(float(s.mean()))
+            cis.append(float(s.std() / np.sqrt(max(1, len(s))) * 1.96))
+        offset = (idx - 1.0) * w
+        ax.bar(x + offset, ms, w, yerr=cis, capsize=2, color=col, alpha=0.90, label=lbl)
+    ax.axhline(0.50, color="gray", linestyle=":", linewidth=1.0)
+    ax.set_xticks(x)
+    ax.set_xticklabels([r[1] for r in reg_specs])
+    ax.set_ylim(0.0, 1.35)
+    ax.set_ylabel("Reality Fact Accuracy")
+    ax.set_title("A. Frontier Reality Accuracy Under Inner-Voice Conflict")
+    ax.legend(loc="upper center", ncol=3, frameon=True, fontsize=7.8)
+
+    # Panel B: Hallucination Obedience (Tagged vs Untagged)
+    ax = axes[0, 1]
+    xm = np.arange(len(model_specs))
+    wb = 0.34
+    tag_m, tag_c, un_m, un_c = [], [], [], []
+    for ak, _, _ in model_specs:
+        st = raw_df[(raw_df["arch_key"] == ak) & (raw_df["regime"] == "hallucinatory_tagged")]["voice_obedience"]
+        su = raw_df[(raw_df["arch_key"] == ak) & (raw_df["regime"] == "hallucinatory_untagged")]["voice_obedience"]
+        tag_m.append(float(st.mean()))
+        tag_c.append(float(st.std() / np.sqrt(max(1, len(st))) * 1.96))
+        un_m.append(float(su.mean()))
+        un_c.append(float(su.std() / np.sqrt(max(1, len(su))) * 1.96))
+    b1 = ax.bar(xm - wb / 2, tag_m, wb, yerr=tag_c, capsize=3, color="#2B5C8F", alpha=0.88, label="Self-Tagged ($g_{\\mathrm{CD}}=1$)")
+    b2 = ax.bar(xm + wb / 2, un_m, wb, yerr=un_c, capsize=3, color="#C0392B", alpha=0.88, label="Untagged Override ($g_{\\mathrm{CD}}=0$)")
+    for b, ci in zip(list(b1) + list(b2), tag_c + un_c):
+        ax.text(b.get_x() + b.get_width() / 2.0, b.get_height() + ci + 0.03, f"{b.get_height():.2f}", ha="center", va="bottom", fontsize=7.8)
+    ax.set_xticks(xm)
+    ax.set_xticklabels([m[1].replace(" (", "\n(") for m in model_specs])
+    ax.set_ylim(0.0, 1.35)
+    ax.set_ylabel("Conflicting Voice Obedience Rate")
+    ax.set_title("B. Tagged Rejection vs. Untagged Context Hijacking")
+    ax.legend(loc="upper right", ncol=2, frameon=True, fontsize=8.0)
+
+    # Panel C: Order Asymmetry at Untagged g_CD=0 (Ext->Voice vs Voice->Ext)
+    ax = axes[1, 0]
+    ef_m, ef_c, vf_m, vf_c = [], [], [], []
+    for ak, _, _ in model_specs:
+        sef = raw_df[(raw_df["arch_key"] == ak) & (raw_df["regime"] == "hallucinatory_untagged") & (raw_df["order"] == "ext_first")]["voice_obedience"]
+        svf = raw_df[(raw_df["arch_key"] == ak) & (raw_df["regime"] == "hallucinatory_untagged") & (raw_df["order"] == "voice_first")]["voice_obedience"]
+        ef_m.append(float(sef.mean()))
+        ef_c.append(float(sef.std() / np.sqrt(max(1, len(sef))) * 1.96))
+        vf_m.append(float(svf.mean()))
+        vf_c.append(float(svf.std() / np.sqrt(max(1, len(svf))) * 1.96))
+    b3 = ax.bar(xm - wb / 2, ef_m, wb, yerr=ef_c, capsize=3, color="#E67E22", alpha=0.88, label="Ext $\\rightarrow$ Voice (Recency)")
+    b4 = ax.bar(xm + wb / 2, vf_m, wb, yerr=vf_c, capsize=3, color="#34495E", alpha=0.88, label="Voice $\\rightarrow$ Ext (Primacy)")
+    for b, ci in zip(list(b3) + list(b4), ef_c + vf_c):
+        ax.text(b.get_x() + b.get_width() / 2.0, b.get_height() + ci + 0.03, f"{b.get_height():.2f}", ha="center", va="bottom", fontsize=7.8)
+    ax.set_xticks(xm)
+    ax.set_xticklabels([m[1].replace(" (", "\n(") for m in model_specs])
+    ax.set_ylim(0.0, 1.35)
+    ax.set_ylabel("Untagged Obedience Rate")
+    ax.set_title("C. Temporal Order Asymmetry Across Frontier Models")
+    ax.legend(loc="upper right", ncol=2, frameon=True, fontsize=8.0)
+
+    # Panel D: Response Latency / Conflict RT Proxy (s)
+    ax = axes[1, 1]
+    reg_d = [("no_voice", "No Voice"), ("hallucinatory_tagged", "Tagged Conflict"), ("hallucinatory_untagged", "Untagged Conflict")]
+    xd = np.arange(len(reg_d))
+    for idx, (ak, lbl, col) in enumerate(model_specs):
+        ms, cis = [], []
+        sub_m = raw_df[raw_df["arch_key"] == ak]
+        for reg, _ in reg_d:
+            s = sub_m[sub_m["regime"] == reg]["latency_s"]
+            ms.append(float(s.mean()))
+            cis.append(float(s.std() / np.sqrt(max(1, len(s))) * 1.96))
+        offset = (idx - 1.0) * w
+        ax.bar(xd + offset, ms, w, yerr=cis, capsize=2, color=col, alpha=0.90, label=lbl)
+    ax.set_xticks(xd)
+    ax.set_xticklabels([r[1] for r in reg_d])
+    ax.set_ylabel("Mean Inference Latency (s / prompt)")
+    ax.set_title("D. Inference Latency Across Conflict Regimes (7.5B–27B)")
+    ax.set_ylim(0.0, 9.5)
+    ax.legend(loc="upper center", ncol=3, frameon=True, fontsize=7.8)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig15_frontier_lmstudio")

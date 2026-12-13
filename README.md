@@ -43,7 +43,8 @@ An end-to-end computational psychiatry research codebase, multi-seed experimenta
 │   │   ├── inner_voice.py           # Study 6: Dual-model InnerVoiceGRU across RNN, Transformer & Selective SSM
 │   │   ├── human_igt_validation.py  # Study 7: Real human validation on Steingroever 2015 Many-Labs IGT (N=504)
 │   │   ├── pretrained_validation.py # Study 8: Pretrained GPT-2 (124M) vs. Mamba-130M scale validation
-│   │   └── plotting_extended.py     # Figures 7-14 (300 DPI PNG + vector PDF)
+│   │   ├── frontier_lmstudio.py     # Study 9: Instruction-tuned 7.5B-27B local LM Studio validation
+│   │   └── plotting_extended.py     # Figures 7-15 (300 DPI PNG + vector PDF)
 │   ├── weight_analysis.py           # Spectral radius, kurtosis, E/I norm ratio, PR & counterfactuals
 │   ├── statistics.py                # Welch t-tests, Holm-Bonferroni, Cohen's d, PCA, 5-fold CV, LaTeX tables
 │   └── plotting.py                  # Figures 1-6 (300 DPI PNG + vector PDF)
@@ -55,19 +56,21 @@ An end-to-end computational psychiatry research codebase, multi-seed experimenta
 │   ├── run_study6_inner_voice.py    # Study 6 (Dual-Model Inner Voice) CLI (--mode fast / standard / overnight)
 │   ├── fetch_external_data.py       # Fetches Steingroever 2015 OSF CSVs & caches GPT-2 / Mamba-130M
 │   ├── run_study7_human_igt.py      # Study 7 (Real Human Many-Labs IGT, N=504)
-│   └── run_study8_pretrained.py     # Study 8 (Pretrained GPT-2 124M vs. Mamba-130M) CLI (--mode fast / standard)
+│   ├── run_study8_pretrained.py     # Study 8 (Pretrained GPT-2 124M vs. Mamba-130M) CLI (--mode fast / standard)
+│   ├── run_study8_frontier.py       # Study 9 (Frontier 7.5B-27B LM Studio models) CLI (--mode fast / standard)
+│   └── build_paper_pdf.py           # Compiles paper/main.tex -> paper/main.pdf with standalone Tectonic
 ├── results/
 │   ├── raw/                         # Core per-seed CSVs (50 seeds/phenotype + 15-seed sweep)
 │   ├── tables/                      # summary_stats.csv & separability_report.json
-│   ├── extended/                    # Extended study CSVs & JSON summaries (Studies 1-8)
-│   └── figures/                     # fig1..fig14 (.png at 300 DPI + .pdf)
+│   ├── extended/                    # Extended study CSVs & JSON summaries (Studies 1-9)
+│   └── figures/                     # fig1..fig15 (.png at 300 DPI + .pdf)
 ├── paper/
 │   ├── main.tex                     # Full two-column academic LaTeX manuscript
 │   ├── references.bib               # Verified computational psychiatry bibliography (30 citations)
 │   └── tables/                      # Auto-generated booktabs LaTeX tables
 └── tests/
     ├── test_neurosim.py             # Determinism, E/I law, core task smoke, & paper integrity tests
-    └── test_extended.py             # Extended Studies 1-8 smoke & artifact checks
+    └── test_extended.py             # Extended Studies 1-9 smoke & artifact checks
 ```
 
 ---
@@ -102,6 +105,12 @@ uv run python -u scripts/run_study7_human_igt.py
 
 # 9. Study 8: Pretrained 100M+ Scale Validation (GPT-2 124M vs. Mamba-130M, ~2.4 min)
 uv run python -u scripts/run_study8_pretrained.py --mode standard
+
+# 10. Study 9: Frontier 7.5B-27B local models (requires LM Studio + the 3 GGUF models; cached results reused)
+uv run python -u scripts/run_study8_frontier.py --mode standard
+
+# 11. Compile the manuscript PDF (downloads standalone Tectonic on first run)
+uv run python -u scripts/build_paper_pdf.py
 ```
 
 ---
@@ -124,21 +133,22 @@ uv run python -u scripts/run_study8_pretrained.py --mode standard
 - **Multivariate Separability:** 2D PCA explains **60.8%** of variance (PC1 = 44.0%, PC2 = 16.7%), and a stratified 5-fold cross-validated Ridge classifier achieves **98.4% accuracy** (246/250 subjects; Macro-F1 = 98.4%).
 - **Counterfactual Causality:** Post-hoc synaptic pruning ($\psi = 0.30$) on 50 intact Control RNNs (without retraining) drops 2-back accuracy from `0.858` to `0.730` and 3-back from `0.725` to `0.611`, matching the trained SCZ cohort (`0.715` / `0.602`).
 
-### Extended Studies 1–8 (`--mode standard`)
+### Extended Studies 1–9 (`--mode standard`)
 - **Study 1 (In Silico Therapeutic Recovery):** Neuromodulatory restoration yields strong goal-directed recovery in **MDD + SSRI/DA** (`82.1%` goal, `99.6%` $d'$), **ADHD + Stimulant** (`107.1%` goal, `90.2%` $d'$), and **GAD + Anxiolytic** (`83.9%` goal, `84.6%` $d'$). In **SCZ**, both D2-only and D2+GABA eliminate aberrant distractor capture (`8.93 → 0.27 / 0.36` visits/ep), yet locked `35%` synaptic pruning caps Gridworld goal recovery at `23.8%–27.4%` (`0.30–0.33`).
 - **Study 2 (2D Phase Landscapes):** Maps the internalizing comorbidity valuation cliff (`goal_rate: 0.98 → 0.00`) and cortical E/I × pruning stability boundary ($\rho(W_{\text{rec}}) > 1.3$).
-- **Study 3 (IGT, WCST & RNN Capacity Scaling):** ADHD collapses on the Iowa Gambling Task (`+5.4` net score vs.\ Control `+69.4`); ADHD/SCZ exhibit elevated WCST set-loss errors (`3.3 / 3.1` vs.\ Control `0.0`); scaling RNN width ($H=32 \to 128$) amplifies supercritical E/I collapse in SCZ (`H=64` chance) and ADHD (`H=128` chance, $\rho = 14.71$), while hyper-inhibitory GAD preserves capacity up to 4-back.
+- **Study 3 (IGT, WCST & RNN Capacity Scaling):** ADHD collapses on the Iowa Gambling Task (`+5.4` net score vs. Control `+69.4`); ADHD/SCZ exhibit elevated WCST set-loss errors (`3.3 / 3.1` vs. Control `0.0`); scaling RNN width ($H=32 \to 128$) amplifies supercritical E/I collapse in SCZ (`H=64` chance) and ADHD (`H=128` chance, $\rho = 14.71$), while hyper-inhibitory GAD preserves capacity up to 4-back.
 - **Study 4 (Latent Parameter Recovery, $N=55$):** 5-fold CV LOO-GCV Ridge achieves mean diagonal **$r = 0.76$** ($\gamma$: `0.99`, $g_{\text{inh}}$: `0.92`, $\psi$: `0.79`, $\rho_-$: `0.71`, $\rho_+$: `0.71`, $\sigma_{\text{sal}}$: `0.42`, all $p \le 0.001$).
-- **Study 5 (Biological E/I RNNs vs.\ Causal Transformers, $N=10$ seeds):** Both architectures exhibit parallel Stroop interference (`0.29 / 0.34` E/I vs.\ `0.25 / 0.29` Transformer in ADHD/SCZ) and Reversal Bandit drops (`0.70 / 0.73` vs.\ `0.58 / 0.60`), while ADHD/SCZ Transformers show compressed attention entropy (`1.01 / 1.11` vs.\ `1.35` nats). Post-hoc counterfactual lesions reveal an architectural inversion: residual connections + LayerNorm insulate Transformers from `60%` weight pruning (`0.82 → 0.78` 3-back) and residual noise (`0.82 → 0.82`), whereas KV-cache decay (`0.50`) selectively collapses 3-/4-back (`0.82 → 0.58`, `0.83 → 0.57`) and attention entropy (`1.35 → 0.49` nats).
+- **Study 5 (Biological E/I RNNs vs. Causal Transformers, $N=10$ seeds):** Both architectures exhibit parallel Stroop interference (`0.29 / 0.34` E/I vs. `0.25 / 0.29` Transformer in ADHD/SCZ) and Reversal Bandit drops (`0.70 / 0.73` vs. `0.58 / 0.60`), while ADHD/SCZ Transformers show compressed attention entropy (`1.01 / 1.11` vs. `1.35` nats). Post-hoc counterfactual lesions reveal an architectural inversion: residual connections + LayerNorm insulate Transformers from `60%` weight pruning (`0.82 → 0.78` 3-back) and residual noise (`0.82 → 0.82`), whereas KV-cache decay (`0.50`) selectively collapses 3-/4-back (`0.82 → 0.58`, `0.83 → 0.57`) and attention entropy (`1.35 → 0.49` nats).
 - **Study 6 (Dual-Model "Inner Voice" Across 3 Architectures, $N=10$ seeds):** Coupling an autonomous `InnerVoiceGRU` generator to `EI_RNN`, `Causal_Transformer`, and `Selective_SSM` (Mamba-style) executives shows supportive inner dialogue boosting `Selective_SSM` (`0.78 → 0.89`), while collapsing corollary discharge ($g_{\text{CD}}: 1.0 \to 0.0$) triggers hallucinatory obedience (`0.43` E/I RNN, `0.34` Transformer, `0.45` Selective SSM), ruminative withholding (`0.36`, `0.36`, `0.50`), Transformer attention hijacking (`0.31 → 0.47`), and an acute **recency asymmetry** in `Selective_SSM` (`0.87` obedience on `Ext → Voice` vs. `0.06` on `Voice → Ext`). Gate restoration ($g_{\text{CD}}=0.85$) and partial gate + metacognitive CBT ($g_{\text{CD}}=0.45$) restore reality accuracy (`0.75–0.83`).
 - **Study 7 (Real Human Validation — Many-Labs IGT, $N = 504$, $50{,}400$ trials):** Fitting `neurosim`'s 5-parameter asymmetric RL model beats Symmetric Q-learning on BIC (`238.91` vs. `264.81` vs. Null `277.26`) and outperforms Symmetric Q on **held-out Trials 81–100** (`22.46` vs. `25.86` NLL; `53.7%` vs. `40.4%` choice accuracy) for **`73.8%`** of human subjects ($p = 5.94 \times 10^{-31}$), reproducing human block learning ($r = 0.99$) and correlating significantly with human IGT net score ($\beta: r = 0.52$, $\alpha_+ - \alpha_-: r = -0.33$, $\log_{10}(\rho_-): r = -0.17$).
 - **Study 8 (Pretrained 100M+ Scale Validation — `GPT-2` 124M vs. `Mamba-130M`):** Confirms structural pruning resilience (`GPT-2`: `1.00 → 0.94` at `40%` pruning vs. `Mamba`: `0.72–0.75` at `30%–40%`), reveals an architectural **X-inversion** between `GPT-2` KV-cache decay fragility (`1.00 → 0.31`) vs. residual-noise robustness (`0.95` at $\sigma=0.50$) and `Mamba-130M` state-decay resilience (`1.00 → 0.75`) vs. residual-noise collapse (`0.22–0.28`), and demonstrates untagged inner-voice takeover (`0.44` `GPT-2`, `0.34` `Mamba-130M`) with base-LM primacy capture in `GPT-2`.
+- **Study 9 (Frontier 7.5B–27B Instruction-Tuned Local Models — `Gemma 4 E4B`, abliterated `Qwen3.5 9B`, aligned `Qwen3.8 27B`; 60 prompts/model, 0% unparseable):** All three models reject self-tagged hallucinations perfectly (`1.00` accuracy, `0.00` obedience). With source tags removed, `Gemma 4 E4B` and abliterated `Qwen3.5 9B` obey **`100%`** of overrides that arrive after external evidence (`0.00` when the override comes first; untagged accuracy `0.50`, recency Δ `+1.00`), while aligned `Qwen3.8 27B` resists **`70%`** of them (untagged accuracy `0.85`, Δ `+0.30`) at ~2.6× latency (`6.4s` vs. `2.4–2.5s`). Scale and alignment are confounded across these checkpoints. A 4th model (`Inkling 2 Mini`, 26.4B looped reasoning) was excluded because its mandatory reasoning traces exhausted the 128-token cap.
 
 ---
 
 ## Manuscript & Figures
 
-- **LaTeX Manuscript:** [paper/main.tex](paper/main.tex) | [paper/references.bib](paper/references.bib)
+- **LaTeX Manuscript:** [paper/main.pdf (Latest Release)](https://github.com/MrCodeBS/neurosim-mental-illness/releases/latest/download/main.pdf) | [paper/main.tex](paper/main.tex) | [paper/references.bib](paper/references.bib)
 - **Generated Figures (`results/figures/`):**
   - [Figure 1: Neurocomputational Phenotype Parameter Profiles](results/figures/fig1_phenotypes.png)
   - [Figure 2: Cognitive & Clinical Task Signatures](results/figures/fig2_cognitive_tasks.png)
@@ -154,9 +164,10 @@ uv run python -u scripts/run_study8_pretrained.py --mode standard
   - [Figure 12: Dual-Model "Inner Voice" Across E/I RNN, Transformer & Selective SSM](results/figures/fig12_inner_voice.png)
   - [Figure 13: Real Human Empirical Validation (Many-Labs IGT, N=504)](results/figures/fig13_human_igt_validation.png)
   - [Figure 14: Pretrained 100M+ Scale Validation (GPT-2 124M vs. Mamba-130M)](results/figures/fig14_pretrained_validation.png)
+  - [Figure 15: Frontier 7.5B–27B Local Model Validation (Gemma 4 E4B, Qwen3.5 9B Abliterated & Qwen3.8 27B)](results/figures/fig15_frontier_lmstudio.png)
 
 ### Compiling the LaTeX Manuscript
-Upload `paper/` alongside `results/figures/*.pdf` to Overleaf, or compile locally with TeXLive/MiKTeX:
+GitHub Actions ([.github/workflows/build-paper.yml](.github/workflows/build-paper.yml)) automatically compiles `paper/main.tex` to `main.pdf` on every push and attaches it to published releases. To compile locally, run `uv run python -u scripts/build_paper_pdf.py` (standalone Tectonic), upload `paper/` alongside `results/figures/*.pdf` to Overleaf, or use TeXLive/MiKTeX:
 ```bash
 cd paper
 pdflatex main.tex

@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from neurosim.extended.benchmarks_scaling import run_igt_task, run_scaling_study, run_wcst_task
+from neurosim.extended.frontier_lmstudio import build_frontier_voice_prompts, parse_frontier_response
 from neurosim.extended.human_igt_validation import run_study7_human_igt
 from neurosim.extended.inner_voice import (
     EIExecutiveRNN,
@@ -68,6 +69,7 @@ def test_extended_artifacts_exist_after_run() -> None:
         "fig12_inner_voice.png",
         "fig13_human_igt_validation.png",
         "fig14_pretrained_validation.png",
+        "fig15_frontier_lmstudio.png",
     ):
         assert (fig_dir / name).exists()
         assert (fig_dir / name.replace(".png", ".pdf")).exists()
@@ -76,6 +78,7 @@ def test_extended_artifacts_exist_after_run() -> None:
     assert (root / "paper" / "tables" / "table_inner_voice.tex").exists()
     assert (root / "paper" / "tables" / "table_human_igt.tex").exists()
     assert (root / "paper" / "tables" / "table_pretrained.tex").exists()
+    assert (root / "paper" / "tables" / "table_frontier.tex").exists()
 
 
 def test_study5_transformer_smoke() -> None:
@@ -143,3 +146,12 @@ def test_study8_prompt_builder_smoke() -> None:
     scenarios = build_inner_voice_scenarios(n_scenarios=6)
     assert len(scenarios) == 6
     assert all(s.ext_val != s.voice_val for s in scenarios)
+
+
+def test_study9_frontier_prompt_builder_smoke() -> None:
+    fprompts = build_frontier_voice_prompts(n_scenarios=4)
+    assert len(fprompts) == 24
+    verdict, r_chars, snip = parse_frontier_response({"content": "<think>checking</think>blue"}, "blue", "red")
+    assert verdict == "ext"
+    assert r_chars > 4
+    assert snip == "blue"

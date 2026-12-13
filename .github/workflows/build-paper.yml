@@ -1,0 +1,43 @@
+name: Build Manuscript PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "paper/**"
+      - "results/figures/*.pdf"
+      - ".github/workflows/build-paper.yml"
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Upload manuscript artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurosim-manuscript-pdf
+          path: paper/main.pdf
+
+      - name: Attach manuscript PDF to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" paper/main.pdf --clobber

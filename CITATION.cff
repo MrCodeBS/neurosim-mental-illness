@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or manuscript, please cite it as below."
+type: software
+title: "Neural Network Simulation of Human Mental Illness: Modeling Cognitive, Behavioral, and Weight-Distribution Signatures of Psychiatric Disorders"
+authors:
+  - family-names: "Singh"
+    given-names: "Bhupinder"
+    orcid: "https://orcid.org/0009-0006-5223-8768"
+    email: "singh@bhupinder.ch"
+    website: "https://bhupinder.ch"
+    city: "Zurich"
+    country: "CH"
+repository-code: "https://github.com/MrCodeBS/neurosim-mental-illness"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"
+keywords:
+  - computational psychiatry
+  - artificial neural networks
+  - transformers
+  - selective state space models
+  - reinforcement learning
+  - cognitive modeling

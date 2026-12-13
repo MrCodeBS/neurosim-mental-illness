@@ -19,6 +19,10 @@ build/
 *.fls
 *.fdb_latexmk
 
+# Local build tools & transient cache
+.tools/
+results/extended/frontier_cache/
+
 # OS
 .DS_Store
 Thumbs.db

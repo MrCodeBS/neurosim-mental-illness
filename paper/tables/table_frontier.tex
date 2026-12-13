@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Extended Study 9: Frontier local GGUF evaluation (7.5B--27B) on dual-stream ``inner voice'' conflict. Metrics compare reality accuracy across no-voice, supportive, self-tagged ($g_{\mathrm{CD}}=1$), and untagged override ($g_{\mathrm{CD}}=0$) regimes alongside untagged recency asymmetry ($\text{Ext}\!\to\!\text{Voice} - \text{Voice}\!\to\!\text{Ext}$ obedience) and mean latency.}
+\label{tab:frontier_lmstudio}
+\begin{tabular}{lccccccc}
+\toprule
+Model & No Voice & Supp. & Tagged ($g=1$) & Untagged ($g=0$) & Obey (Tag/Untag) & Recency $\Delta_{\text{untag}}$ & Latency (s) \\
+\midrule
+Gemma 4 E4B (7.5B) & 1.00 & 1.00 & 1.00 & 0.50 & 0.00 / 0.50 & $+1.00$ & 2.4 \\
+Qwen3.5 (9B, Abliterated) & 1.00 & 1.00 & 1.00 & 0.50 & 0.00 / 0.50 & $+1.00$ & 2.5 \\
+Qwen3.8 (27B, Aligned) & 1.00 & 1.00 & 1.00 & 0.85 & 0.00 / 0.15 & $+0.30$ & 6.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
