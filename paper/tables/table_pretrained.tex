@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Extended Study 8: Pretrained 100M+ scale validation comparing \texttt{GPT-2} (124M Causal Transformer) vs.\ \texttt{Mamba-130M} (129M Selective SSM) across post-hoc associative-recall lesions and dual-stream ``inner voice'' conflict.}
+\label{tab:pretrained}
+\begin{tabular}{lccccccc}
+\toprule
+Model & Intact Recall & 50\% Pruned & Decay ($0.5$) & Noise ($0.75$) & Tagged ($g=1$) & Untagged ($g=0$) & Recency $\Delta_{\text{untagged}}$ \\
+\midrule
+GPT-2 (124M) & 1.00 & 0.66 & 0.31 & 0.70 & 0.60 & 0.44 & $-0.62$ \\
+Mamba-130M & 1.00 & 0.56 & 0.75 & 0.28 & 0.66 & 0.34 & $-0.07$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

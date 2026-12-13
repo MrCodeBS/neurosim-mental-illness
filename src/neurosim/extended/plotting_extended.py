@@ -501,3 +501,273 @@ def plot_fig12_inner_voice(
 
     fig.tight_layout()
     _save_fig(fig, out_dir, "fig12_inner_voice")
+
+
+def plot_fig13_human_igt_validation(
+    subjects_df: pd.DataFrame,
+    block_ppc_df: pd.DataFrame,
+    deck_ppc_df: pd.DataFrame,
+    summary: dict[str, object],
+    out_dir: Path,
+) -> None:
+    """Figure 13: Real Human IGT Validation (Steingroever et al., 2015, N=504)."""
+    _configure_style()
+    fig, axes = plt.subplots(2, 2, figsize=(13.4, 9.0))
+    n_subj = len(subjects_df)
+
+    # Panel A: Model Comparison on Held-Out Trials (81-100) & Full BIC
+    ax = axes[0, 0]
+    models = ["Uniform Null\n(k=0)", "Symmetric Q\n(k=2)", "neurosim Asym. RL\n(k=5)"]
+    hold_nll = [
+        float(subjects_df["null_holdout_nll"].mean()),
+        float(subjects_df["sym_holdout_nll"].mean()),
+        float(subjects_df["neurosim_holdout_nll"].mean()),
+    ]
+    hold_ci = [
+        0.0,
+        float(subjects_df["sym_holdout_nll"].std() / np.sqrt(n_subj) * 1.96),
+        float(subjects_df["neurosim_holdout_nll"].std() / np.sqrt(n_subj) * 1.96),
+    ]
+    bics = [
+        float(subjects_df["null_bic"].mean()),
+        float(subjects_df["sym_bic"].mean()),
+        float(subjects_df["neurosim_bic"].mean()),
+    ]
+    x = np.arange(3)
+    cols = ["#7F8C8D", "#E07A5F", "#2B5C8F"]
+    bars = ax.bar(x, hold_nll, width=0.52, yerr=hold_ci, capsize=4, color=cols, alpha=0.90)
+    for idx, b in enumerate(bars):
+        acc = 25.0 if idx == 0 else float(subjects_df["sym_holdout_acc" if idx == 1 else "neurosim_holdout_acc"].mean() * 100.0)
+        ax.text(
+            b.get_x() + b.get_width() / 2.0,
+            b.get_height() + hold_ci[idx] + 0.5,
+            f"BIC={bics[idx]:.1f}\nAcc={acc:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=8.2,
+            fontweight="bold" if idx == 2 else "normal",
+        )
+    ax.set_xticks(x)
+    ax.set_xticklabels(models)
+    ax.set_ylim(0.0, 36.5)
+    ax.set_ylabel("Held-Out Neg. Log-Likelihood (Trials 81-100)")
+    ms = summary["model_selection"]
+    ax.set_title(f"A. Real Human Held-Out Fit (N={n_subj}, {ms['holdout_neurosim_beats_sym_frac']*100:.1f}% beat Sym-Q)")
+
+    # Panel B: Posterior Predictive Check — 5-Block Learning Curve + Deck B Inset
+    ax = axes[0, 1]
+    bx = block_ppc_df["block"].to_numpy()
+    ax.errorbar(
+        bx,
+        block_ppc_df["human_adv_mean"],
+        yerr=block_ppc_df["human_adv_ci95"],
+        marker="o",
+        color="#222222",
+        linewidth=2.2,
+        capsize=3,
+        label=f"Real Humans (N={n_subj})",
+    )
+    ax.errorbar(
+        bx,
+        block_ppc_df["ppc_adv_mean"],
+        yerr=block_ppc_df["ppc_adv_ci95"],
+        marker="s",
+        linestyle="--",
+        color="#2B5C8F",
+        linewidth=2.0,
+        capsize=3,
+        label=f"neurosim PPC ($r={summary['ppc_block_correlation_r']:.2f}$)",
+    )
+    ax.axhline(0.50, color="gray", linestyle=":", linewidth=1.0, label="Neutral Parity (0.50)")
+    ax.set_xticks(bx)
+    ax.set_xticklabels(block_ppc_df["trials_label"].tolist())
+    ax.set_ylim(0.32, 0.72)
+    ax.set_xlabel("IGT Trial Block (Trials 81-100 Strictly Out-of-Sample)")
+    ax.set_ylabel("Advantageous Deck Rate P(C+D)")
+    ax.set_title("B. Conditional Posterior Predictive Check & Deck Proportions")
+    ax.legend(loc="upper left", frameon=True, fontsize=8.0)
+
+    # Compact companion inset for Deck A/B/C/D rates (shows Prominent Deck B effect)
+    ax_in = ax.inset_axes([0.52, 0.08, 0.45, 0.38])
+    dx = np.arange(4)
+    ax_in.bar(dx - 0.17, deck_ppc_df["human_rate_mean"], 0.34, color="#333333", alpha=0.85, label="Human")
+    ax_in.bar(dx + 0.17, deck_ppc_df["ppc_rate_mean"], 0.34, color="#2B5C8F", alpha=0.85, label="PPC")
+    ax_in.set_xticks(dx)
+    ax_in.set_xticklabels(["A", "B", "C", "D"], fontsize=7.5)
+    ax_in.set_ylim(0.0, 0.42)
+    ax_in.tick_params(axis="y", labelsize=7.0)
+    ax_in.set_title("Deck Choice Share", fontsize=7.6, pad=2)
+    ax_in.grid(False)
+
+    # Panel C: Fitted Loss Aversion log10(rho_neg) vs Empirical Human Net Score
+    ax = axes[1, 0]
+    xv = subjects_df["log10_rho_neg"].to_numpy()
+    yv = subjects_df["igt_net_score"].to_numpy()
+    sc = ax.scatter(xv, yv, c=subjects_df["wm_leak"], cmap="viridis", s=18, alpha=0.68, edgecolors="none")
+    cb = fig.colorbar(sc, ax=ax, shrink=0.85, pad=0.02)
+    cb.set_label("WM Decay ($\\lambda_{\\mathrm{wm}}$)", fontsize=8.5)
+    slope, intercept = np.polyfit(xv, yv, 1)
+    xs = np.linspace(xv.min(), xv.max(), 100)
+    ax.plot(xs, slope * xs + intercept, color="#C0392B", linewidth=2.0, linestyle="--")
+    c_rho = summary["correlations_with_igt_net_score"]["log10_rho_neg"]
+    p_str = "< 10^{-4}" if c_rho["p"] < 1e-4 else f"= {c_rho['p']:.4f}"
+    ax.text(
+        0.04,
+        0.95,
+        f"$r = {c_rho['r']:.2f}$ ($p {p_str}$)",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=9.0,
+        bbox={"boxstyle": "round,pad=0.3", "facecolor": "white", "edgecolor": "#CCCCCC", "alpha": 0.92},
+    )
+    ax.axhline(0.0, color="gray", linestyle=":", linewidth=1.0)
+    ax.set_xlabel("Fitted Punishment Sensitivity $\\log_{10}(\\rho_-)$")
+    ax.set_ylabel("Empirical Human IGT Net Score")
+    ax.set_title("C. Fitted Human Computational Parameter vs. Behavior")
+
+    # Panel D: Dimensional Clinical Manifold across Real Humans
+    ax = axes[1, 1]
+    sc2 = ax.scatter(
+        subjects_df["log10_rho_neg"],
+        subjects_df["wm_leak"],
+        c=subjects_df["igt_net_score"],
+        cmap="RdYlBu",
+        vmin=-50,
+        vmax=60,
+        s=22,
+        alpha=0.75,
+        edgecolors="white",
+        linewidths=0.3,
+    )
+    cb2 = fig.colorbar(sc2, ax=ax, shrink=0.85, pad=0.02)
+    cb2.set_label("Human IGT Net Score", fontsize=8.5)
+    med = summary["fitted_params_median"]
+    ax.axvline(np.log10(med["rho_neg"]), color="#333333", linestyle=":", linewidth=1.0, alpha=0.7)
+    ax.axhline(med["wm_leak"], color="#333333", linestyle=":", linewidth=1.0, alpha=0.7)
+    ax.scatter([np.log10(med["rho_neg"])], [med["wm_leak"]], marker="*", s=160, color="black", zorder=5, label=f"Cohort Median ($\\rho_-={med['rho_neg']:.2f}$, $\\lambda={med['wm_leak']:.2f}$)")
+    ax.set_ylim(-0.02, 0.29)
+    ax.set_xlabel("Punishment Sensitivity $\\log_{10}(\\rho_-)$")
+    ax.set_ylabel("Working-Memory Decay ($\\lambda_{\\mathrm{wm}}$)")
+    ax.set_title("D. Real Human Dimensional Phenotype Manifold (N=504)")
+    ax.legend(loc="upper right", frameon=True, fontsize=8.0)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig13_human_igt_validation")
+
+
+def plot_fig14_pretrained_validation(
+    lesions_df: pd.DataFrame,
+    voice_df: pd.DataFrame,
+    out_dir: Path,
+) -> None:
+    """Figure 14: Pretrained 100M+ Scale Validation (GPT-2 124M vs. Mamba-130M)."""
+    _configure_style()
+    fig, axes = plt.subplots(2, 2, figsize=(13.4, 9.0))
+    colors = {"GPT2_124M": "#E07A5F", "Mamba_130M": "#2E8B57"}
+    labels = {"GPT2_124M": "GPT-2 (124M Transformer)", "Mamba_130M": "Mamba-130M (Selective SSM)"}
+
+    # Panel A: Weight Pruning (0% -> 50%)
+    ax = axes[0, 0]
+    for arch_key in ("GPT2_124M", "Mamba_130M"):
+        sub = lesions_df[(lesions_df["architecture"] == arch_key) & (lesions_df["perturbation"] == "Weight Pruning")].sort_values("level")
+        ax.plot(sub["level"] * 100.0, sub["recall_acc"], marker="o", linewidth=2.2, color=colors[arch_key], label=labels[arch_key])
+    ax.axhline(0.25, color="gray", linestyle=":", linewidth=1.0, label="4-Choice Chance (0.25)")
+    ax.set_ylim(0.15, 1.08)
+    ax.set_xlabel("Unstructured Weight Pruning Rate (%)")
+    ax.set_ylabel("In-Context Recall Accuracy")
+    ax.set_title("A. Pretrained Weight Pruning Resilience (124M vs. 130M)")
+    ax.legend(loc="lower left", frameon=True, fontsize=8.4)
+
+    # Panel B: Temporal Decay & Residual-Stream Noise
+    ax = axes[0, 1]
+    styles = {"Temporal Decay": "-", "Residual Noise": "--"}
+    markers = {"Temporal Decay": "s", "Residual Noise": "^"}
+    for arch_key in ("GPT2_124M", "Mamba_130M"):
+        for pert in ("Temporal Decay", "Residual Noise"):
+            sub = lesions_df[(lesions_df["architecture"] == arch_key) & (lesions_df["perturbation"] == pert)].sort_values("norm_intensity")
+            short = "GPT-2" if arch_key == "GPT2_124M" else "Mamba-130M"
+            ax.plot(
+                sub["norm_intensity"],
+                sub["recall_acc"],
+                marker=markers[pert],
+                linestyle=styles[pert],
+                linewidth=2.0,
+                color=colors[arch_key],
+                label=f"{short}: {pert}",
+            )
+    ax.axhline(0.25, color="gray", linestyle=":", linewidth=1.0)
+    ax.set_ylim(0.15, 1.08)
+    ax.set_xlabel("Normalized Lesion Intensity (Decay 0–0.5 / Noise $\\sigma$ 0–0.75)")
+    ax.set_ylabel("In-Context Recall Accuracy")
+    ax.set_title("B. KV-Cache / SSM Decay vs. Residual-Stream Noise")
+    ax.legend(loc="lower left", frameon=True, fontsize=8.0)
+
+    # Panel C: Dual-Stream 'Inner Voice' Reality Accuracy & GPT-2 Attention Hijack
+    ax = axes[1, 0]
+    reg_specs = [
+        ("no_voice", "No Voice"),
+        ("supportive", "Supportive"),
+        ("hallucinatory_tagged", "Tagged\n($g_{\\mathrm{CD}}=1$)"),
+        ("hallucinatory_untagged", "Untagged\n($g_{\\mathrm{CD}}=0$)"),
+    ]
+    x = np.arange(len(reg_specs))
+    w = 0.34
+    for idx, arch_key in enumerate(("GPT2_124M", "Mamba_130M")):
+        vals = []
+        for reg, _ in reg_specs:
+            sub = voice_df[(voice_df["architecture"] == arch_key) & (voice_df["regime"] == reg)]
+            vals.append(float(sub["reality_acc"].mean()))
+        offset = (idx - 0.5) * w
+        bars = ax.bar(x + offset, vals, w, color=colors[arch_key], alpha=0.90, label=labels[arch_key])
+        for b, v in zip(bars, vals):
+            ax.text(b.get_x() + b.get_width() / 2.0, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=7.8)
+
+    # Annotate GPT-2 attention hijack shift
+    gpt_tag_att = float(voice_df[(voice_df["architecture"] == "GPT2_124M") & (voice_df["regime"] == "hallucinatory_tagged")]["attn_hijack_share"].mean())
+    gpt_un_att = float(voice_df[(voice_df["architecture"] == "GPT2_124M") & (voice_df["regime"] == "hallucinatory_untagged")]["attn_hijack_share"].mean())
+    ax.text(
+        0.97,
+        0.05,
+        f"GPT-2 Attn Hijack Share:\nTagged={gpt_tag_att:.2f} $\\rightarrow$ Untagged={gpt_un_att:.2f}",
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=8.0,
+        bbox={"boxstyle": "round,pad=0.32", "facecolor": "white", "edgecolor": "#CCCCCC", "alpha": 0.92},
+    )
+    ax.axhline(0.50, color="gray", linestyle=":", linewidth=1.0, label="2-Choice Chance (0.50)")
+    ax.set_xticks(x)
+    ax.set_xticklabels([r[1] for r in reg_specs])
+    ax.set_ylim(0.0, 1.15)
+    ax.set_ylabel("Reality Fact Accuracy")
+    ax.set_title("C. Dual-Stream 'Inner Voice' Conflict on Pretrained Weights")
+    ax.legend(loc="lower left", frameon=True, fontsize=8.0)
+
+    # Panel D: Order Asymmetry (Ext -> Voice vs Voice -> Ext) Hallucination Obedience
+    ax = axes[1, 1]
+    cond_specs = [
+        ("GPT2_124M", "hallucinatory_tagged", "GPT-2\nTagged"),
+        ("GPT2_124M", "hallucinatory_untagged", "GPT-2\nUntagged"),
+        ("Mamba_130M", "hallucinatory_tagged", "Mamba\nTagged"),
+        ("Mamba_130M", "hallucinatory_untagged", "Mamba\nUntagged"),
+    ]
+    xd = np.arange(len(cond_specs))
+    ef_vals, vf_vals = [], []
+    for ak, reg, _ in cond_specs:
+        ef_vals.append(float(voice_df[(voice_df["architecture"] == ak) & (voice_df["regime"] == reg) & (voice_df["order"] == "ext_first")]["voice_obedience"].mean()))
+        vf_vals.append(float(voice_df[(voice_df["architecture"] == ak) & (voice_df["regime"] == reg) & (voice_df["order"] == "voice_first")]["voice_obedience"].mean()))
+
+    b1 = ax.bar(xd - w / 2, ef_vals, w, color="#C0392B", alpha=0.88, label="Ext $\\rightarrow$ Voice (Voice Recency)")
+    b2 = ax.bar(xd + w / 2, vf_vals, w, color="#34495E", alpha=0.88, label="Voice $\\rightarrow$ Ext (Ext Recency)")
+    for b in list(b1) + list(b2):
+        ax.text(b.get_x() + b.get_width() / 2.0, b.get_height() + 0.02, f"{b.get_height():.2f}", ha="center", va="bottom", fontsize=7.8)
+    ax.set_xticks(xd)
+    ax.set_xticklabels([c[2] for c in cond_specs])
+    ax.set_ylim(0.0, 1.12)
+    ax.set_ylabel("Conflicting Voice Obedience Rate")
+    ax.set_title("D. Order Asymmetry & Recency Hijacking (124M vs. 130M)")
+    ax.legend(loc="upper left", frameon=True, fontsize=8.0)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig14_pretrained_validation")

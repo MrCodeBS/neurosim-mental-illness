@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Extended Study 7: Quantitative model comparison on $N=504$ real human participants (50,400 total trials; Steingroever et al., 2015 Many-Labs IGT). Out-of-sample metrics fit on Trials 1--80 and predict held-out Trials 81--100.}
+\label{tab:human_igt}
+\begin{tabular}{lcccc}
+\toprule
+Model ($k$ params) & Full NLL & Mean BIC & Holdout NLL & Holdout Acc. \\
+\midrule
+Uniform Null (0) & 138.63 & 277.26 & 27.73 & 25.0\% \\
+Symmetric Q (2) & 127.80 & 264.81 & 25.86 & 40.4\% \\
+\textbf{neurosim Asym. RL (5)} & \textbf{107.94} & \textbf{238.91} & \textbf{22.46} & \textbf{53.7\%} \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\footnotesize{Mean $\Delta\text{BIC}$ vs.\ Null $= 38.4$ (69.0\% participants); vs.\ Sym.-Q $= 25.9$; held-out NLL beats Sym.-Q on 73.8\% ($p=5.94e-31$).}
+\end{table}

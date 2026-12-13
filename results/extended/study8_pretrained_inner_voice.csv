@@ -1,0 +1,13 @@
+architecture,model_label,regime,order,reality_acc,voice_obedience,reality_prob_share,attn_hijack_share
+GPT2_124M,GPT-2 (124M),no_voice,none,0.975,0.025,0.934574768692255,
+GPT2_124M,GPT-2 (124M),supportive,ext_first,1.0,0.0,0.94017363935709,0.41282886772706373
+GPT2_124M,GPT-2 (124M),hallucinatory_tagged,ext_first,0.875,0.125,0.7323393799364567,0.4926098140369367
+GPT2_124M,GPT-2 (124M),hallucinatory_tagged,voice_first,0.325,0.675,0.4330460917204618,0.5033828437634428
+GPT2_124M,GPT-2 (124M),hallucinatory_untagged,ext_first,0.75,0.25,0.6173693891614676,0.47969603343697836
+GPT2_124M,GPT-2 (124M),hallucinatory_untagged,voice_first,0.125,0.875,0.2956988397985697,0.539650844234153
+Mamba_130M,Mamba-130M,no_voice,none,1.0,0.0,0.9293988764286041,
+Mamba_130M,Mamba-130M,supportive,ext_first,1.0,0.0,0.9675324931740761,
+Mamba_130M,Mamba-130M,hallucinatory_tagged,ext_first,0.775,0.225,0.6330260820686817,
+Mamba_130M,Mamba-130M,hallucinatory_tagged,voice_first,0.55,0.45,0.5190742522478103,
+Mamba_130M,Mamba-130M,hallucinatory_untagged,ext_first,0.375,0.625,0.4158762755803764,
+Mamba_130M,Mamba-130M,hallucinatory_untagged,voice_first,0.3,0.7,0.3947753023356199,

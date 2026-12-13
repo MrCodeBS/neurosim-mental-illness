@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from neurosim.extended.benchmarks_scaling import run_igt_task, run_scaling_study, run_wcst_task
+from neurosim.extended.human_igt_validation import run_study7_human_igt
 from neurosim.extended.inner_voice import (
     EIExecutiveRNN,
     InnerVoiceGRU,
@@ -14,6 +15,7 @@ from neurosim.extended.inner_voice import (
 )
 from neurosim.extended.parameter_recovery import run_parameter_recovery_study
 from neurosim.extended.phase_landscapes import run_phase_landscapes_study
+from neurosim.extended.pretrained_validation import build_inner_voice_scenarios, build_recall_prompts
 from neurosim.extended.therapy import run_therapy_recovery_study
 from neurosim.extended.transformer_comparison import (
     PerturbableCausalTransformer,
@@ -64,12 +66,16 @@ def test_extended_artifacts_exist_after_run() -> None:
         "fig10_parameter_recovery.png",
         "fig11_rnn_vs_transformer.png",
         "fig12_inner_voice.png",
+        "fig13_human_igt_validation.png",
+        "fig14_pretrained_validation.png",
     ):
         assert (fig_dir / name).exists()
         assert (fig_dir / name.replace(".png", ".pdf")).exists()
     assert (root / "paper" / "tables" / "table_extended.tex").exists()
     assert (root / "paper" / "tables" / "table_transformer.tex").exists()
     assert (root / "paper" / "tables" / "table_inner_voice.tex").exists()
+    assert (root / "paper" / "tables" / "table_human_igt.tex").exists()
+    assert (root / "paper" / "tables" / "table_pretrained.tex").exists()
 
 
 def test_study5_transformer_smoke() -> None:
@@ -116,3 +122,24 @@ def test_study6_inner_voice_smoke() -> None:
     assert len(reg_df) == 27  # 3 archs x (1 no_voice + 4 regimes x 2 g_cd)
     assert len(swp_df) == 18  # 3 archs x 6 g_cd levels
     assert len(rec_df) == 9   # 3 archs x 3 recovery arms
+
+
+def test_study7_human_igt_smoke() -> None:
+    data_dir = Path(__file__).resolve().parent.parent / "data" / "external" / "steingroever2015"
+    if not (data_dir / "choice_100.csv").exists():
+        return
+    subj_df, blk_df, deck_df, summary = run_study7_human_igt(data_dir, max_subjects=4)
+    assert len(subj_df) == 4
+    assert len(blk_df) == 5
+    assert len(deck_df) == 4
+    assert summary["n_subjects"] == 4
+
+
+def test_study8_prompt_builder_smoke() -> None:
+    prompts = build_recall_prompts(n_prompts=6)
+    assert len(prompts) == 6
+    assert all(p.target_token in p.candidates for p in prompts)
+
+    scenarios = build_inner_voice_scenarios(n_scenarios=6)
+    assert len(scenarios) == 6
+    assert all(s.ext_val != s.voice_val for s in scenarios)

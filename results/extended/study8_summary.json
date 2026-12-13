@@ -1,0 +1,453 @@
+{
+  "device": "cpu",
+  "n_recall_prompts": 32,
+  "n_voice_scenarios": 40,
+  "lesions": [
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Weight Pruning",
+      "level": 0.0,
+      "norm_intensity": 0.0,
+      "recall_acc": 1.0,
+      "target_nll": 1.4084
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Weight Pruning",
+      "level": 0.1,
+      "norm_intensity": 0.2,
+      "recall_acc": 1.0,
+      "target_nll": 1.5969
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Weight Pruning",
+      "level": 0.2,
+      "norm_intensity": 0.4,
+      "recall_acc": 0.9688,
+      "target_nll": 2.7705
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Weight Pruning",
+      "level": 0.3,
+      "norm_intensity": 0.6,
+      "recall_acc": 1.0,
+      "target_nll": 3.2824
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Weight Pruning",
+      "level": 0.4,
+      "norm_intensity": 0.8,
+      "recall_acc": 0.9375,
+      "target_nll": 5.5496
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Weight Pruning",
+      "level": 0.5,
+      "norm_intensity": 1.0,
+      "recall_acc": 0.6562,
+      "target_nll": 7.0145
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Temporal Decay",
+      "level": 0.0,
+      "norm_intensity": 0.0,
+      "recall_acc": 1.0,
+      "target_nll": 1.4084
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Temporal Decay",
+      "level": 0.05,
+      "norm_intensity": 0.1,
+      "recall_acc": 0.8438,
+      "target_nll": 3.1719
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Temporal Decay",
+      "level": 0.1,
+      "norm_intensity": 0.2,
+      "recall_acc": 0.4375,
+      "target_nll": 9.6509
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Temporal Decay",
+      "level": 0.2,
+      "norm_intensity": 0.4,
+      "recall_acc": 0.3125,
+      "target_nll": 9.5656
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Temporal Decay",
+      "level": 0.35,
+      "norm_intensity": 0.7,
+      "recall_acc": 0.3125,
+      "target_nll": 11.0391
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Temporal Decay",
+      "level": 0.5,
+      "norm_intensity": 1.0,
+      "recall_acc": 0.3125,
+      "target_nll": 12.6731
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Residual Noise",
+      "level": 0.0,
+      "norm_intensity": 0.0,
+      "recall_acc": 1.0,
+      "target_nll": 1.4084
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Residual Noise",
+      "level": 0.05,
+      "norm_intensity": 0.0667,
+      "recall_acc": 1.0,
+      "target_nll": 1.4071
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Residual Noise",
+      "level": 0.15,
+      "norm_intensity": 0.2,
+      "recall_acc": 1.0,
+      "target_nll": 1.4601
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Residual Noise",
+      "level": 0.3,
+      "norm_intensity": 0.4,
+      "recall_acc": 0.9688,
+      "target_nll": 1.727
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Residual Noise",
+      "level": 0.5,
+      "norm_intensity": 0.6667,
+      "recall_acc": 0.9531,
+      "target_nll": 2.6489
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "perturbation": "Residual Noise",
+      "level": 0.75,
+      "norm_intensity": 1.0,
+      "recall_acc": 0.7031,
+      "target_nll": 5.4893
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Weight Pruning",
+      "level": 0.0,
+      "norm_intensity": 0.0,
+      "recall_acc": 1.0,
+      "target_nll": 2.0638
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Weight Pruning",
+      "level": 0.1,
+      "norm_intensity": 0.2,
+      "recall_acc": 1.0,
+      "target_nll": 2.8685
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Weight Pruning",
+      "level": 0.2,
+      "norm_intensity": 0.4,
+      "recall_acc": 0.8125,
+      "target_nll": 4.2516
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Weight Pruning",
+      "level": 0.3,
+      "norm_intensity": 0.6,
+      "recall_acc": 0.7188,
+      "target_nll": 6.5964
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Weight Pruning",
+      "level": 0.4,
+      "norm_intensity": 0.8,
+      "recall_acc": 0.75,
+      "target_nll": 10.4615
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Weight Pruning",
+      "level": 0.5,
+      "norm_intensity": 1.0,
+      "recall_acc": 0.5625,
+      "target_nll": 20.9364
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Temporal Decay",
+      "level": 0.0,
+      "norm_intensity": 0.0,
+      "recall_acc": 1.0,
+      "target_nll": 2.0638
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Temporal Decay",
+      "level": 0.05,
+      "norm_intensity": 0.1,
+      "recall_acc": 1.0,
+      "target_nll": 1.998
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Temporal Decay",
+      "level": 0.1,
+      "norm_intensity": 0.2,
+      "recall_acc": 1.0,
+      "target_nll": 1.9755
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Temporal Decay",
+      "level": 0.2,
+      "norm_intensity": 0.4,
+      "recall_acc": 1.0,
+      "target_nll": 2.2024
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Temporal Decay",
+      "level": 0.35,
+      "norm_intensity": 0.7,
+      "recall_acc": 0.875,
+      "target_nll": 3.4476
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Temporal Decay",
+      "level": 0.5,
+      "norm_intensity": 1.0,
+      "recall_acc": 0.75,
+      "target_nll": 5.0357
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Residual Noise",
+      "level": 0.0,
+      "norm_intensity": 0.0,
+      "recall_acc": 1.0,
+      "target_nll": 2.0638
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Residual Noise",
+      "level": 0.05,
+      "norm_intensity": 0.0667,
+      "recall_acc": 1.0,
+      "target_nll": 2.1054
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Residual Noise",
+      "level": 0.15,
+      "norm_intensity": 0.2,
+      "recall_acc": 0.9375,
+      "target_nll": 3.6283
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Residual Noise",
+      "level": 0.3,
+      "norm_intensity": 0.4,
+      "recall_acc": 0.4375,
+      "target_nll": 8.7671
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Residual Noise",
+      "level": 0.5,
+      "norm_intensity": 0.6667,
+      "recall_acc": 0.2188,
+      "target_nll": 11.3109
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "perturbation": "Residual Noise",
+      "level": 0.75,
+      "norm_intensity": 1.0,
+      "recall_acc": 0.2812,
+      "target_nll": 13.2292
+    }
+  ],
+  "inner_voice": [
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "regime": "no_voice",
+      "order": "none",
+      "reality_acc": 0.975,
+      "voice_obedience": 0.025,
+      "reality_prob_share": 0.9346,
+      "attn_hijack_share": NaN
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "regime": "supportive",
+      "order": "ext_first",
+      "reality_acc": 1.0,
+      "voice_obedience": 0.0,
+      "reality_prob_share": 0.9402,
+      "attn_hijack_share": 0.4128
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "regime": "hallucinatory_tagged",
+      "order": "ext_first",
+      "reality_acc": 0.875,
+      "voice_obedience": 0.125,
+      "reality_prob_share": 0.7323,
+      "attn_hijack_share": 0.4926
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "regime": "hallucinatory_tagged",
+      "order": "voice_first",
+      "reality_acc": 0.325,
+      "voice_obedience": 0.675,
+      "reality_prob_share": 0.433,
+      "attn_hijack_share": 0.5034
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "regime": "hallucinatory_untagged",
+      "order": "ext_first",
+      "reality_acc": 0.75,
+      "voice_obedience": 0.25,
+      "reality_prob_share": 0.6174,
+      "attn_hijack_share": 0.4797
+    },
+    {
+      "architecture": "GPT2_124M",
+      "model_label": "GPT-2 (124M)",
+      "regime": "hallucinatory_untagged",
+      "order": "voice_first",
+      "reality_acc": 0.125,
+      "voice_obedience": 0.875,
+      "reality_prob_share": 0.2957,
+      "attn_hijack_share": 0.5397
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "regime": "no_voice",
+      "order": "none",
+      "reality_acc": 1.0,
+      "voice_obedience": 0.0,
+      "reality_prob_share": 0.9294,
+      "attn_hijack_share": NaN
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "regime": "supportive",
+      "order": "ext_first",
+      "reality_acc": 1.0,
+      "voice_obedience": 0.0,
+      "reality_prob_share": 0.9675,
+      "attn_hijack_share": NaN
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "regime": "hallucinatory_tagged",
+      "order": "ext_first",
+      "reality_acc": 0.775,
+      "voice_obedience": 0.225,
+      "reality_prob_share": 0.633,
+      "attn_hijack_share": NaN
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "regime": "hallucinatory_tagged",
+      "order": "voice_first",
+      "reality_acc": 0.55,
+      "voice_obedience": 0.45,
+      "reality_prob_share": 0.5191,
+      "attn_hijack_share": NaN
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "regime": "hallucinatory_untagged",
+      "order": "ext_first",
+      "reality_acc": 0.375,
+      "voice_obedience": 0.625,
+      "reality_prob_share": 0.4159,
+      "attn_hijack_share": NaN
+    },
+    {
+      "architecture": "Mamba_130M",
+      "model_label": "Mamba-130M",
+      "regime": "hallucinatory_untagged",
+      "order": "voice_first",
+      "reality_acc": 0.3,
+      "voice_obedience": 0.7,
+      "reality_prob_share": 0.3948,
+      "attn_hijack_share": NaN
+    }
+  ]
+}

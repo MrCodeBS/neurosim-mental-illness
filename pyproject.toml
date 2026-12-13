@@ -12,6 +12,7 @@ dependencies = [
     "matplotlib>=3.8.0",
     "seaborn>=0.13.0",
     "pytest>=8.0.0",
+    "transformers>=5.27.1",
 ]
 
 [build-system]

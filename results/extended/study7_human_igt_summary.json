@@ -1,0 +1,140 @@
+{
+  "n_subjects": 504,
+  "total_trials": 50400,
+  "human_net_score_mean": 7.619,
+  "human_net_score_sd": 31.784,
+  "human_adv_rate_mean": 0.5381,
+  "models": {
+    "null": {
+      "bic_mean": 277.26,
+      "holdout_nll_mean": 27.73,
+      "holdout_acc_mean": 0.25
+    },
+    "symmetric_q": {
+      "nll_mean": 127.8,
+      "bic_mean": 264.81,
+      "acc_mean": 0.406,
+      "holdout_nll_mean": 25.86,
+      "holdout_acc_mean": 0.4037
+    },
+    "neurosim_asymmetric": {
+      "nll_mean": 107.94,
+      "bic_mean": 238.91,
+      "acc_mean": 0.524,
+      "holdout_nll_mean": 22.46,
+      "holdout_acc_mean": 0.537
+    }
+  },
+  "model_selection": {
+    "delta_bic_vs_null": 38.35,
+    "delta_bic_vs_sym": 25.9,
+    "bic_neurosim_best_frac": 0.627,
+    "bic_neurosim_beats_null_frac": 0.6905,
+    "holdout_neurosim_beats_sym_frac": 0.7381,
+    "holdout_neurosim_beats_null_frac": 0.7698,
+    "wilcoxon_p_holdout_vs_sym": 5.936210816269961e-31,
+    "wilcoxon_p_holdout_vs_null": 4.182038555059306e-40
+  },
+  "fitted_params_median": {
+    "rho_neg": 1.614,
+    "alpha_pos": 0.282,
+    "alpha_neg": 0.031,
+    "wm_leak": 0.25,
+    "beta": 3.276
+  },
+  "correlations_with_igt_net_score": {
+    "log10_rho_neg": {
+      "r": -0.172,
+      "p": 0.00010438908857375713
+    },
+    "wm_leak": {
+      "r": 0.0827,
+      "p": 0.0634541048666533
+    },
+    "rpe_asym": {
+      "r": -0.3341,
+      "p": 1.3186342347176504e-14
+    },
+    "beta": {
+      "r": 0.5158,
+      "p": 1.3147492955931208e-35
+    }
+  },
+  "ppc_block_correlation_r": 0.9895,
+  "ppc_blocks": [
+    {
+      "block": 1,
+      "trials_label": "1-20",
+      "human_adv_mean": 0.4258,
+      "human_adv_ci95": 0.0151,
+      "ppc_adv_mean": 0.429,
+      "ppc_adv_ci95": 0.0112
+    },
+    {
+      "block": 2,
+      "trials_label": "21-40",
+      "human_adv_mean": 0.5122,
+      "human_adv_ci95": 0.0186,
+      "ppc_adv_mean": 0.4787,
+      "ppc_adv_ci95": 0.0147
+    },
+    {
+      "block": 3,
+      "trials_label": "41-60",
+      "human_adv_mean": 0.5603,
+      "human_adv_ci95": 0.0204,
+      "ppc_adv_mean": 0.5235,
+      "ppc_adv_ci95": 0.0169
+    },
+    {
+      "block": 4,
+      "trials_label": "61-80",
+      "human_adv_mean": 0.5887,
+      "human_adv_ci95": 0.0218,
+      "ppc_adv_mean": 0.5355,
+      "ppc_adv_ci95": 0.0185
+    },
+    {
+      "block": 5,
+      "trials_label": "81-100",
+      "human_adv_mean": 0.6035,
+      "human_adv_ci95": 0.0219,
+      "ppc_adv_mean": 0.5341,
+      "ppc_adv_ci95": 0.0184
+    }
+  ],
+  "ppc_decks": [
+    {
+      "deck": 0,
+      "deck_label": "Deck A\n(Bad Freq.)",
+      "human_rate_mean": 0.1521,
+      "human_rate_ci95": 0.0063,
+      "ppc_rate_mean": 0.1832,
+      "ppc_rate_ci95": 0.0052
+    },
+    {
+      "deck": 1,
+      "deck_label": "Deck B\n(Bad Rare)",
+      "human_rate_mean": 0.3098,
+      "human_rate_ci95": 0.0123,
+      "ppc_rate_mean": 0.3167,
+      "ppc_rate_ci95": 0.0115
+    },
+    {
+      "deck": 2,
+      "deck_label": "Deck C\n(Good Freq.)",
+      "human_rate_mean": 0.2366,
+      "human_rate_ci95": 0.0131,
+      "ppc_rate_mean": 0.2295,
+      "ppc_rate_ci95": 0.0103
+    },
+    {
+      "deck": 3,
+      "deck_label": "Deck D\n(Good Rare)",
+      "human_rate_mean": 0.3014,
+      "human_rate_ci95": 0.0125,
+      "ppc_rate_mean": 0.2707,
+      "ppc_rate_ci95": 0.01
+    }
+  ]
+}
