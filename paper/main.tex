@@ -1,0 +1,217 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\title{\textbf{Neural Network Simulation of Human Mental Illness:\\Modeling Cognitive, Behavioral, and Weight-Distribution Signatures of Psychiatric Disorders}}
+
+\author{
+  Computational Psychiatry Simulation Study \\
+  \small Active Research $\cdot$ Neuroscience $\times$ AI $\cdot$ 2026
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computational psychiatry seeks mechanistic bridges between neurobiological perturbations and observable clinical phenotypes. Here, we present \texttt{neurosim}, a unified, reproducible artificial neural network (ANN) and reinforcement learning (RL) simulation suite that models five neurocomputational phenotypes—Healthy Control, Major Depressive Disorder (MDD), Attention-Deficit/Hyperactivity Disorder (ADHD), Generalized Anxiety Disorder (GAD), and Schizophrenia (SCZ)—across $N=75$ simulated subjects (15 random seeds per phenotype). Combining Dale-constrained excitatory--inhibitory (E/I) feedforward and leaky recurrent networks with off-policy deep Q-learning and online asymmetric reward-prediction-error (RPE) learning, we evaluate three foundational research questions across five behavioral paradigms (Go/No-Go, Probabilistic Reversal Bandit, Intertemporal Delay Discounting, Stroop + Load-Conditioned N-Back Working Memory, and a $6\times 6$ Approach--Avoidance Spatial Gridworld) alongside post-hoc counterfactual weight-perturbation experiments and continuous severity sweeps ($s \in [0.0, 1.5]$). First, simulated neurochemical imbalances produce double dissociations in decision-making: MDD exhibits psychomotor slowing ($376.2 \pm 8.9$ ms vs.\ $330.8 \pm 5.1$ ms, $d = 6.28$) and omission errors ($0.28 \pm 0.04$, $p_{\text{adj}} < 10^{-11}$), ADHD and SCZ exhibit marked motor disinhibition (commission errors $0.60 \pm 0.05$ and $0.55 \pm 0.05$ vs.\ Control $0.24 \pm 0.07$, $p_{\text{adj}} < 10^{-12}$) and steep delay discounting (AUC $0.42$ and $0.57$ vs.\ $0.84$), GAD exhibits complete threat avoidance in spatial foraging ($0.00 \pm 0.00$ threat hits, $96\%$ safe-shortcut selection), and SCZ exhibits aberrant salience capture by neutral distractors ($10.77 \pm 2.83$ visits/episode vs.\ Control $0.87 \pm 0.58$, $d = 4.85$). Second, RNN weight distributions and spectral geometry systematically reflect cognitive load degradation: SCZ develops a supercritical recurrent spectral radius ($\rho(W_{\text{rec}}) = 2.28 \pm 0.42$ vs.\ Control $1.13 \pm 0.20$, $d = 3.50$), elevated E/I norm ratio ($1.52$ vs.\ $0.75$), and platykurtic weight pruning, while post-hoc synaptic pruning ($\psi = 0.30$) on intact healthy RNNs reproduces SCZ 2-back ($0.719$ vs.\ $0.711$) and 3-back ($0.610$ vs.\ $0.601$) deficits without retraining. Third, multivariate behavioral and neural signatures achieve $98.7\%$ stratified 5-fold cross-validated phenotype separability ($74/75$ subjects; Macro-F1 $= 98.7\%$), with continuous severity sweeps revealing nonlinear threshold collapses in working memory and goal-directed foraging.
+\end{abstract}
+
+\section{Introduction}
+Psychiatric disorders are traditionally diagnosed through categorical symptom checklists, yet clinical presentations reflect continuous disruptions across underlying neurocomputational circuits—including dopaminergic reward-prediction-error (RPE) signaling, cortical excitation--inhibition (E/I) balance, noradrenergic gain modulation, and developmental synaptic pruning \citep{montague2012computational,huys2016computational,maia2011reinforcement}. Artificial neural networks (ANNs) trained on canonical cognitive and reinforcement learning (RL) paradigms provide a controllable \emph{in silico} testbed to isolate how specific parameter-level neurochemical and structural lesions propagate to observable behavioral phenotypes.
+
+Despite extensive single-disorder modeling efforts, few unified frameworks evaluate multiple psychiatric phenotypes simultaneously across classical cognitive tasks, spatial reinforcement learning, and internal network weight geometry using consistent biologically constrained architectures. In this study, we address three central research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Neurochemical Imbalances \& Decision-Making):} How do simulated neurochemical imbalances—specifically reward/punishment sensitivity asymmetries, RPE learning-rate biases, temporal discounting shifts, and aberrant phasic salience noise—alter an artificial network's decision-making and task performance across inhibitory, reversal, intertemporal, and spatial foraging tasks?
+  \item \textbf{RQ2 (ANN Weight Distributions \& Cognitive Load):} Can ANN recurrent weight distributions, E/I norm ratios, spectral radii, and hidden-state effective dimensionality model the load-dependent cognitive shifts observed in clinical populations, and do post-hoc counterfactual weight perturbations causally reproduce these deficits?
+  \item \textbf{RQ3 (Emergent Behavioral Signatures \& Severity Transitions):} What disorder-specific behavioral fingerprints emerge when simulating inhibitory deficits or reward-pathway disruptions, how separable are these phenotypes in multivariate biomarker space, and do continuous severity trajectories exhibit linear degradation or nonlinear phase transitions?
+\end{itemize}
+
+To investigate these questions, we implement \texttt{neurosim}, a modular computational psychiatry testbed built with Dale-constrained E/I neural networks \citep{song2016training}, asymmetric TD-RPE online Q-learning, and off-policy experience-replay deep Q-networks (EI-DQN) across 15 random seeds per phenotype plus continuous severity sweeps ($s \in [0.0, 1.5]$).
+
+\section{Related Work}
+\subsection{Reinforcement Learning Models of Mood, Anxiety, and ADHD}
+Computational models of Major Depressive Disorder (MDD) formalize clinical anhedonia as blunted reward sensitivity ($\rho_+$) and attenuated positive RPE learning ($\alpha_+$), coupled with heightened sensitivity to losses and behavioral inhibition \citep{pizzagalli2008reduced,huys2013mapping}. In Generalized Anxiety Disorder (GAD), computational accounts emphasize asymmetric threat learning, elevated risk aversion ($\kappa$), and impoverished prefrontal recruitment when threat-related distractors compete for attentional control \citep{browning2015anxious,bishop2009trait}.
+
+Attention-Deficit/Hyperactivity Disorder (ADHD) has been linked via the Dynamic Developmental Theory and dual-pathway models to hypofunctional dopaminergic transfer, resulting in steeper temporal delay gradients (smaller $\gamma$, larger hyperbolic $k$) and impaired motor/cognitive response inhibition \citep{sagvolden2005dynamic,sonuga2002psychological,hauser2014role,green2004discounting}.
+
+\subsection{Aberrant Salience, E/I Balance, and Pruning in Schizophrenia}
+In Schizophrenia (SCZ), dysregulated phasic striatal dopamine fires independently of environmental contingencies, attributing motivational significance to neutral stimuli—the \emph{aberrant salience} hypothesis \citep{kapur2003psychosis}. Concurrently, prefrontal cortical models highlight NMDA receptor hypofunction on GABAergic interneurons, lowering inhibitory gain ($g_{\text{inh}}$), destabilizing attractor states, and reducing signal-to-noise ratio in working memory \citep{rolls2008computational,lisman2008circuit,durstewitz2008dual}. Neurodevelopmental models further implicate excessive adolescent synaptic pruning ($\psi$) in cortical disconnectivity and cognitive fragmentation \citep{feinberg1982schizophrenia,hoffman1997synaptic}.
+
+\subsection{E/I Recurrent Networks and Cognitive Control}
+Connectionist accounts of cognitive control—beginning with the parallel distributed processing model of the Stroop effect \citep{cohen1990control}—demonstrate how prefrontal task-demand units bias competition against prepotent automatic pathways. More recently, Dale-constrained excitatory--inhibitory recurrent neural networks (E/I RNNs) have enabled direct inspection of signed synaptic weight spectra and low-dimensional neural trajectories during working memory tasks \citep{song2016training}, while deep reinforcement learning \citep{mnih2016asynchronous,sutton2018reinforcement} enables scalable spatial decision-making under conflicting reward and threat contingencies.
+
+\section{Methodology}
+\subsection{Unified Neurocomputational Phenotype Parameterization}
+Each simulated subject is instantiated from a 14-parameter neurocomputational profile $\theta = (\rho_+, \rho_-, \alpha_+, \alpha_-, \gamma, \beta, \sigma_{\text{syn}}, g_{\text{inh}}, \lambda_{\text{wm}}, \psi, \sigma_{\text{sal}}, \kappa, \text{threat}, \text{wd})$ summarized in Figure~\ref{fig:phenotypes}:
+\begin{itemize}
+  \item \textbf{Healthy Control:} Balanced reward/punishment gains ($\rho_+ = \rho_- = 1.0$), full E/I balance ($g_{\text{inh}} = 1.0$), long discount horizon ($\gamma = 0.95$), crisp policy gain ($\beta = 1.0$), minimal tonic noise ($\sigma_{\text{syn}} = 0.02$), and zero pruning or aberrant salience ($\psi = \sigma_{\text{sal}} = 0$).
+  \item \textbf{MDD (Depression):} Blunted reward sensitivity ($\rho_+ = 0.55$) and positive learning ($\alpha_+ = 0.60$), elevated punishment gain ($\rho_- = 1.45$, $\alpha_- = 1.35$), attenuated vigor/plasticity ($\text{wd} = 2.20$, $\beta = 0.75$), and mild pruning ($\psi = 0.08$).
+  \item \textbf{ADHD:} Steep temporal discounting ($\gamma = 0.72$), noisy policy gain ($\beta = 0.50$), reduced GABAergic inhibitory gating ($g_{\text{inh}} = 0.55$), elevated working-memory leak ($\lambda_{\text{wm}} = 0.25$), and elevated tonic synaptic noise ($\sigma_{\text{syn}} = 0.09$).
+  \item \textbf{GAD (Anxiety):} Markedly amplified punishment sensitivity ($\rho_- = 2.00$, $\alpha_- = 1.55$), high uncertainty/risk aversion ($\kappa = 0.65$), elevated threat attentional bias ($1.65$), and hyper-inhibitory gating ($g_{\text{inh}} = 1.30$).
+  \item \textbf{Schizophrenia (SCZ):} Severe inhibitory deficit ($g_{\text{inh}} = 0.45$), elevated tonic synaptic noise ($\sigma_{\text{syn}} = 0.16$), excessive synaptic pruning ($\psi = 0.35$), high aberrant phasic salience noise ($\sigma_{\text{sal}} = 0.35$), and leaky working memory ($\lambda_{\text{wm}} = 0.20$).
+\end{itemize}
+
+For continuous severity sweeps ($s \in \{0.0, 0.25, 0.50, 0.75, 1.00, 1.25, 1.50\}$), parameters are linearly interpolated from Control ($s=0$) to each target phenotype ($s=1$) and clamped to valid physiological bounds up to $s=1.50$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig1_phenotypes.pdf}
+  \caption{Unified neurocomputational phenotype parameterization across five conditions. \textbf{(A)} Full 13-axis parameter matrix (normalized color scale; raw parameter values annotated). \textbf{(B)} Key mechanistic dissociation axes comparing reward/punishment ratio ($\rho_+/\rho_-$), GABAergic inhibitory gain ($g_{\text{inh}}$), and total synaptic/salience noise ($\sigma_{\text{syn}}+\sigma_{\text{sal}}$).}
+  \label{fig:phenotypes}
+\end{figure*}
+
+\subsection{Dale-Constrained E/I Neural Architectures}
+To model biologically plausible excitatory--inhibitory balance, hidden control layers and recurrent matrices use an \texttt{EILinear} module enforcing Dale's principle \citep{song2016training} with 80\% excitatory ($s_j = +1$) and 20\% inhibitory ($s_j = -1$) presynaptic units:
+\begin{equation}
+  W_{\text{eff}} = \operatorname{softplus}(W_{\text{raw}}) \odot \bigl(\mathbf{1} \cdot (\mathbf{s} \odot \mathbf{g})^\top\bigr) \odot M_{\text{prune}},
+\end{equation}
+where $g_j = g_{\text{inh}}$ for inhibitory units ($s_j = -1$) and $g_j = g_{\text{exc}} = 1.0$ for excitatory units, and $M_{\text{prune}} \in \{0, 1\}^{d_{\text{out}} \times d_{\text{in}}}$ zeros the lowest-magnitude $\psi$ fraction of synapses.
+
+In the N-Back working memory task, a load-conditioned \texttt{EIWorkingMemoryRNN} ($H=32$ hidden units, initialized near edge-of-stability) evolves according to leaky dynamics:
+\begin{equation}
+  h_t = (1 - \lambda_{\text{wm}}) \tanh\bigl(W_{\text{in}} x_t + W_{\text{rec}} h_{t-1} + b + \epsilon_t\bigr),
+\end{equation}
+where $\epsilon_t \sim \mathcal{N}(0, \sigma_{\text{syn}}^2 I)$ injects tonic synaptic noise and $W_{\text{rec}}$ obeys Eq.~(1).
+
+\subsection{Subjective Reward Shaping and Asymmetric TD-RPE}
+Across reinforcement learning tasks, objective outcomes $r_{\text{obj}}$ are transformed into subjective internal reinforcement:
+\begin{equation}
+  r_{\text{subj}} = \rho_+ \max(0, r_{\text{obj}}) - \rho_- \max(0, -r_{\text{obj}}) - \kappa \, \mathbb{I}_{\text{threat}} + \eta_{\text{sal}},
+\end{equation}
+where $\eta_{\text{sal}} \sim \mathcal{N}(0, \sigma_{\text{sal}}^2)$ captures aberrant phasic dopaminergic firing and $\kappa$ penalizes proximity to uncertain threats. Temporal-difference updates weight positive and negative prediction errors $\delta_t = y_t - Q(s_t, a_t)$ asymmetrically by $\alpha_+$ ($\delta_t \ge 0$) and $\alpha_-$ ($\delta_t < 0$), while stochastic action selection scales Q-values or logits by inverse-temperature policy gain $\beta$.
+
+\subsection{Behavioral Task Battery and Weight Analyses}
+We evaluate each phenotype across 15 independent random seeds ($N=75$ subjects total) on five tasks:
+\begin{enumerate}
+  \item \textbf{Go/No-Go Response Inhibition:} 8-dimensional noisy sensory cues (75\% Go, 25\% No-Go) trained on \texttt{EIControlMLP}, evaluating hit rate, commission errors (No-Go false alarms), omission errors, signal-detection sensitivity $d'$, and drift-diffusion reaction-time variability (SD).
+  \item \textbf{Probabilistic Reversal Bandit:} 240-trial 2-armed bandit ($80\%/20\%$ contingency) reversing every 60 trials using a momentum-free SGD online neural Q-network with asymmetric TD-RPE, quantifying optimal choice rate, cumulative reward, post-reversal accuracy (first 15 trials), Win-Stay, Lose-Shift, and perseverative errors.
+  \item \textbf{Intertemporal Delay Discounting:} Neural temporal-valuation network comparing immediate smaller-sooner rewards ($r_S \in [0.5, 9.8]$) against a delayed larger-later reward ($r_L = 10$ at $D \in \{1, 3, 7, 15, 30\}$). We compute normalized Area Under the Curve (AUC) and fit hyperbolic discounting $V(D) = 10 / (1 + k D)$.
+  \item \textbf{Stroop Conflict \& Load-Conditioned N-Back:} Feedforward \texttt{EIControlMLP} Stroop color-naming under prepotent word conflict and threat distractors, paired with a single load-conditioned \texttt{EIWorkingMemoryRNN} jointly trained across 1-back, 2-back, and 3-back (balanced 50\% targets, sequence length 10).
+  \item \textbf{Approach--Avoidance $6\times 6$ RL Gridworld:} Spatial foraging from $(0,0)$ pitting an immediate safe shortcut at $(2,0)$ ($+1.80$) against a delayed high-value goal at $(5,5)$ ($+10.0$) guarded by stochastic hazard tiles ($-4.0$, $p=0.45$) and neutral distractors at $(0,4),(4,0)$. Agents use an off-policy Dale-constrained EI-DQN with experience replay and Exploring Starts \citep{sutton2018reinforcement} during the first 40\% of 220 training episodes so all phenotypes equally sample $(5,5)$, isolating pure valuation and salience differences over 40 evaluation episodes.
+\end{enumerate}
+
+For Suite C, we extract $W_{\text{rec}}$ from each trained RNN to measure spectral radius $\rho(W_{\text{rec}}) = \max_i |\lambda_i(W_{\text{rec}})|$, E/I Frobenius norm ratio $\|W_E\|_F / \|W_I\|_F$, weight kurtosis, and hidden-state Participation Ratio $\text{PR} = (\sum_i \sigma_i^2)^2 / \sum_i \sigma_i^4$. We then apply four post-hoc counterfactual perturbations (without retraining) to the 15 trained Healthy Control RNNs: synaptic pruning ($\psi \in [0, 0.60]$), inhibitory deficit ($g_{\text{inh}} \in [1.0, 0.15]$), excitatory attenuation ($g_{\text{exc}} \in [1.0, 0.40]$), and Gaussian weight corruption ($\sigma_w \in [0, 0.22]$).
+
+\subsection{Statistical Analysis}
+All pairwise disorder comparisons against Healthy Control use two-sided Welch's $t$-tests with Holm--Bonferroni family-wise error correction ($p_{\text{adj}}$) and Cohen's $d$ effect sizes. Multivariate separability across 14 standardized behavioral and neural features is assessed via SVD-based 2D PCA and a stratified 5-fold cross-validated one-vs-rest Ridge classifier ($\lambda = 1.0$) with fold-internal standardization.
+
+\section{Experimental Results}
+\input{tables/table_tasks.tex}
+\input{tables/table_gridworld_weights.tex}
+
+\subsection{RQ1: Neurochemical Imbalances Alter Decision-Making Across Tasks}
+Table~\ref{tab:cognitive_tasks} and Figure~\ref{fig:cognitive_tasks} summarize behavioral performance across the four classic clinical paradigms. Healthy Control networks establish strong, well-calibrated baselines across every task: Go/No-Go $d' = 1.94 \pm 0.23$ (hit rate $0.89 \pm 0.03$), Reversal Bandit optimal choice rate $0.82 \pm 0.03$ (cumulative reward $85.9 \pm 22.0$), Delay Discounting AUC $0.84 \pm 0.00$, Stroop interference cost $0.08 \pm 0.04$, and 1-/2-/3-back accuracies of $0.98$, $0.85$, and $0.72$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig2_cognitive_tasks.pdf}
+  \caption{Suite A behavioral signatures across four cognitive/clinical paradigms ($N=15$ seeds per phenotype; error bars/ribbons show SD or 95\% CI). \textbf{(A)} Go/No-Go double dissociation between ADHD/SCZ commission errors and MDD omission errors. \textbf{(B)} Probabilistic Reversal Bandit adaptation across contingencies reversing at trials 60, 120, and 180. \textbf{(C)} Intertemporal delay discounting indifference curves with hyperbolic $k$. \textbf{(D)} N-Back working memory accuracy across loads 1--3 with Stroop interference costs.}
+  \label{fig:cognitive_tasks}
+\end{figure*}
+
+Simulated disorders produce sharp, clinically aligned dissociations:
+\begin{itemize}
+  \item \textbf{Inhibitory vs.\ Motivational Double Dissociation (Go/No-Go):} ADHD and SCZ exhibit severe motor disinhibition, with commission error rates more than doubling relative to Control ($0.60 \pm 0.05$, $d = 5.83$, $p_{\text{adj}} = 1.9\times 10^{-14}$; and $0.55 \pm 0.05$, $d = 5.24$, $p_{\text{adj}} = 4.0\times 10^{-13}$) and $d'$ collapsing to $1.05 \pm 0.16$ and $1.17 \pm 0.13$. Conversely, MDD exhibits reduced commission errors ($0.17 \pm 0.05$, $p_{\text{adj}} = 0.004$) alongside elevated omission errors ($0.28 \pm 0.04$ vs.\ Control $0.11 \pm 0.03$, $d = 4.89$, $p_{\text{adj}} = 3.3\times 10^{-12}$) and marked psychomotor slowing ($376.2 \pm 8.9$ ms vs.\ $330.8 \pm 5.1$ ms, $d = 6.28$). All four disorders show significantly elevated RT variability, peaking in SCZ ($58.9 \pm 3.6$ ms vs.\ $36.9 \pm 4.0$ ms, $d = 5.76$).
+  \item \textbf{Contingency Reversal & Lose-Shift Sensitivity (Bandit):} Optimal arm selection drops sharply in ADHD ($0.69 \pm 0.04$, $d = -3.63$, $p_{\text{adj}} = 1.3\times 10^{-9}$) and SCZ ($0.71 \pm 0.04$, $d = -3.04$, $p_{\text{adj}} = 4.4\times 10^{-8}$), driven by degraded Win-Stay fidelity ($0.77$ and $0.80$ vs.\ Control $0.91$) and elevated policy entropy ($0.54$ and $0.49$ vs.\ $0.31$). MDD shows modest overall accuracy reduction ($0.78 \pm 0.03$, $p_{\text{adj}} = 0.003$) paired with heightened Lose-Shift reactivity ($0.48 \pm 0.05$ vs.\ Control $0.38 \pm 0.05$, $d = 1.86$), whereas GAD preserves high choice accuracy ($0.82 \pm 0.03$).
+  \item \textbf{Intertemporal Steepening (Delay Discounting):} Every disorder discounts delayed rewards significantly faster than Control (all $p_{\text{adj}} < 10^{-22}$), following a clear rank ordering in AUC: Control ($0.84 \pm 0.00$, $k = 0.015$) $>$ GAD ($0.72 \pm 0.01$, $k = 0.030$) $>$ MDD ($0.63 \pm 0.01$, $k = 0.048$) $>$ SCZ ($0.57 \pm 0.01$, $k = 0.061$) $>$ ADHD ($0.42 \pm 0.01$, $k = 0.110$, $d = -68.2$).
+  \item \textbf{Cognitive Interference & Threat Bias (Stroop):} Weakened GABAergic gating in ADHD and SCZ nearly quadruples Stroop interference cost ($0.30 \pm 0.04$, $d = 6.03$; and $0.34 \pm 0.05$, $d = 5.88$ vs.\ Control $0.08 \pm 0.04$), while GAD exhibits the highest positive threat-distraction cost ($+0.025 \pm 0.036$ vs.\ Control $-0.002 \pm 0.021$, $p_{\text{raw}} = 0.018$, $d = 0.93$).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig3_rl_gridworld.pdf}
+  \caption{Suite B spatial Approach--Avoidance $6\times 6$ Gridworld outcomes under EI-DQN. \textbf{(A)} Objective training return trajectories ($\pm$95\% CI). \textbf{(B)} Post-training evaluation strategy composition across High Goal ($+10$), Safe Shortcut ($+1.80$), and Timeout/Wander outcomes. \textbf{(Bottom)} Mean spatial visitation heatmaps illustrating Control goal navigation, MDD/ADHD/GAD shortcut convergence, and SCZ aberrant salience capture at neutral distractor tile $D=(0,4)$.}
+  \label{fig:gridworld}
+\end{figure*}
+
+In the $6\times 6$ Approach--Avoidance RL Gridworld (Table~\ref{tab:gridworld_weights} and Figure~\ref{fig:gridworld}), Control agents learn the perimeter path around the hazard band to reach the $+10$ goal on $88\% \pm 19\%$ of evaluation episodes (mean return $6.89 \pm 2.19$). In contrast, every psychiatric phenotype abandons the long-horizon goal via distinct computational mechanisms:
+\begin{itemize}
+  \item \textbf{GAD} exhibits near-total risk avoidance, choosing the Safe Shortcut ($+1.80$) on $96\% \pm 10\%$ of trials with exactly $0.00 \pm 0.00$ threat hits ($p_{\text{adj}} = 0.028$).
+  \item \textbf{MDD} similarly retreats to the low-effort Safe Shortcut ($93\% \pm 9\%$, mean return $0.77 \pm 0.50$, $d = -3.86$) due to blunted reward sensitivity ($\rho_+ = 0.55$) and elevated effort/punishment weighting.
+  \item \textbf{ADHD} converges on the Safe Shortcut ($86\% \pm 10\%$) due to steep temporal discounting ($\gamma = 0.72$), which devalues the 10-step goal below the 2-step immediate payoff.
+  \item \textbf{SCZ} uniquely diverges from both goal and shortcut: agents suffer $74\% \pm 18\%$ timeouts ($d = 3.49$, $p_{\text{adj}} = 1.0\times 10^{-9}$) and negative mean returns ($-1.10 \pm 1.40$) because aberrant salience traps trajectories on neutral distractor tiles ($10.77 \pm 2.83$ visits/episode vs.\ Control $0.87 \pm 0.58$, $d = 4.85$; Figure~\ref{fig:gridworld}, SCZ Map).
+\end{itemize}
+
+\subsection{RQ2: Weight Distributions, Spectral Geometry, and Counterfactuals}
+Across working memory loads (Figure~\ref{fig:cognitive_tasks}D and Figure~\ref{fig:weights}), Control RNNs achieve $0.98 \pm 0.02$ (1-back), $0.85 \pm 0.04$ (2-back), and $0.72 \pm 0.04$ (3-back). SCZ RNNs degrade markedly at every load ($0.83 \pm 0.06$, $0.71 \pm 0.08$, and $0.60 \pm 0.05$; all $p_{\text{adj}} < 1.3\times 10^{-5}$), while ADHD shows significant 1-back impairment ($0.93 \pm 0.03$, $p_{\text{adj}} = 4.9\times 10^{-4}$) and MDD shows mild 2-back reduction ($0.82 \pm 0.03$, $p_{\text{adj}} = 0.026$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig4_weight_analysis.pdf}
+  \caption{Suite C recurrent weight-distribution and dynamical geometry analyses. \textbf{(A)} Nonzero effective recurrent synaptic weight ($w_{ij}$) distributions illustrating inhibitory tail loss and positive-tail compression in SCZ. \textbf{(B)} Recurrent spectral radius $\rho(W_{\text{rec}})$ versus 2-back accuracy across all 75 networks. \textbf{(C)} Hidden-state Participation Ratio across 1-, 2-, and 3-back cognitive loads. \textbf{(D)} Post-hoc counterfactual weight-only perturbations applied to intact Control RNNs without retraining.}
+  \label{fig:weights}
+\end{figure*}
+
+Inspecting $W_{\text{rec}}$ reveals striking structural signatures (Table~\ref{tab:gridworld_weights} and Figure~\ref{fig:weights}A--C):
+\begin{enumerate}
+  \item \textbf{Supercritical Spectral Drift:} While Control RNNs maintain near-critical spectral radii ($\rho(W_{\text{rec}}) = 1.13 \pm 0.20$), SCZ networks expand into a strongly supercritical regime ($2.28 \pm 0.42$, $d = 3.50$, $p_{\text{adj}} = 2.6\times 10^{-8}$), alongside significant increases in MDD ($1.74 \pm 0.43$, $d = 1.82$) and ADHD ($1.56 \pm 0.39$, $d = 1.41$). Across subjects, elevated $\rho(W_{\text{rec}})$ inversely tracks 2-back performance (Figure~\ref{fig:weights}B) as compensatory excitatory weight growth cannot stabilize noisy, pruned dynamics.
+  \item \textbf{E/I Norm Imbalance & Kurtosis Collapse:} The E/I Frobenius norm ratio doubles in SCZ ($1.52 \pm 0.05$ vs.\ Control $0.75 \pm 0.05$, $d = 15.76$) and increases in ADHD ($1.13 \pm 0.05$, $d = 7.63$), while shifting toward inhibitory dominance in GAD ($0.67 \pm 0.04$, $d = -1.90$). Simultaneously, nonzero weight kurtosis drops from heavy-tailed specialization in Control ($3.92 \pm 0.86$) and GAD ($4.61 \pm 0.95$) to flat, platykurtic dispersion in SCZ ($-0.31 \pm 0.24$, $d = -6.71$, $p_{\text{adj}} = 1.3\times 10^{-11}$).
+  \item \textbf{Hidden-State Dimensionality:} Effective dimensionality (Participation Ratio) decreases systematically with working memory load across all groups (Control $3.65 \to 3.06 \to 2.87$), with SCZ exhibiting the lowest 1-back dimensionality ($3.14 \pm 0.53$, $p_{\text{raw}} = 0.018$, $d = -0.92$).
+\end{enumerate}
+
+Crucially, post-hoc counterfactual perturbations on trained Healthy Control RNNs (zero retraining, Figure~\ref{fig:weights}D) establish causal sufficiency:
+\begin{itemize}
+  \item \textbf{Inhibitory Gain Deficit} produces the steepest immediate 2-back collapse ($0.848 \to 0.758$ at $g_{\text{inh}}=0.75$; $0.629$ at $g_{\text{inh}}=0.50$; $0.541$ at $g_{\text{inh}}=0.15$).
+  \item \textbf{Synaptic Pruning} ($\psi = 0.30$) lowers accuracy to $0.894$ (1-back), $0.719$ (2-back), and $0.610$ (3-back)—quantitatively matching the trained SCZ cohort ($0.831$, $0.711$, $0.601$) at nearly identical sparsity ($\psi = 0.35$).
+  \item \textbf{Excitatory Attenuation} ($g_{\text{exc}} = 0.40$) selectively spares low-load 1-back recall ($0.798$) while collapsing high-load 2-back ($0.535$) and 3-back ($0.504$) near chance.
+  \item \textbf{Weight Gaussian Corruption} ($\sigma_w = 0.14$) degrades 1-/2-/3-back smoothly to $0.815 / 0.657 / 0.584$.
+\end{itemize}
+
+\subsection{RQ3: Continuous Severity Sweeps and Multivariate Phenotype Fingerprints}
+Interpolating parameters continuously from Control ($s=0.0$) to supramaximal severity ($s=1.50$) uncovers two distinct dynamical regimes (Figure~\ref{fig:severity}):
+\begin{itemize}
+  \item \textbf{Graded Linear Decline:} Go/No-Go $d'$ and Reversal Bandit cumulative reward decline approximately monotonically with $s$, with ADHD and SCZ exhibiting the steepest slopes (ADHD $d'$ dropping from $1.87$ at $s=0$ to $0.39$ at $s=1.50$; Bandit reward dropping from $97.3$ to $28.4$).
+  \item \textbf{Nonlinear Threshold Collapse:} 2-back working memory in SCZ resists mild perturbations up to $s = 0.50$ ($0.815$ vs.\ $0.834$) before undergoing an accelerating collapse beyond $s \ge 0.75$ ($0.758 \to 0.606$ at $s=1.50$). Similarly, RL Gridworld goal attainment exhibits a sharp phase transition across $s \in [0.50, 0.75]$ in all four disorders once discounted goal valuation crosses below the $+1.80$ shortcut threshold.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig5_severity_sweep.pdf}
+  \caption{Continuous severity dose--response curves ($s = 0.0$ Healthy Control to $s = 1.5$ severe phenotype; $N=5$ seeds per point, $\pm$95\% CI). \textbf{(A--B)} Graded linear declines in Go/No-Go $d'$ and Reversal Bandit cumulative reward. \textbf{(C--D)} Nonlinear threshold collapses in SCZ 2-back working memory and EI-DQN Gridworld goal attainment.}
+  \label{fig:severity}
+\end{figure*}
+
+Finally, aggregating 14 behavioral and neural metrics per subject yields highly distinct standardized biomarker fingerprints (Figure~\ref{fig:fingerprints}A). Two-dimensional PCA accounts for $61.7\%$ of total cohort variance (PC1 $= 45.4\%$, separating Control and internalizing phenotypes from disinhibited/noisy ADHD and SCZ phenotypes; PC2 $= 16.3\%$, separating Control from internalizing MDD/GAD and ADHD from SCZ; Figure~\ref{fig:fingerprints}B). A stratified 5-fold cross-validated Ridge classifier achieves **$98.7\%$ accuracy** ($74/75$ subjects; Macro-F1 $= 98.7\%$; chance $= 20\%$), with $100\%$ precision/recall on Control, MDD, ADHD, and SCZ, and a single misclassification of one GAD subject as MDD (Figure~\ref{fig:fingerprints}C).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig6_behavioral_fingerprints.pdf}
+  \caption{Multivariate phenotype separability across $N=75$ simulated subjects. \textbf{(A)} Standardized $z$-score biomarker profiles relative to Healthy Control across 14 task and weight metrics. \textbf{(B)} 2D PCA embedding (PC1 $45.4\%$, PC2 $16.3\%$). \textbf{(C)} Stratified 5-fold cross-validated confusion matrix ($98.7\%$ accuracy, $74/75$ correct).}
+  \label{fig:fingerprints}
+\end{figure*}
+
+\section{Discussion}
+Our results demonstrate that grounding artificial neural networks in explicit E/I constraints, asymmetric RPE plasticity, and neurochemical gain parameters yields emergent, multi-task behavioral dissociations that closely mirror human clinical findings. Three overarching insights emerge:
+
+First, \textbf{shared behavioral deficits arise from distinct computational causes}. Both MDD and GAD converge on the $+1.80$ Safe Shortcut in the spatial Gridworld ($93\%$ and $96\%$), yet their cognitive profiles diverge sharply elsewhere: MDD shows psychomotor slowing and Go omissions driven by blunted $\rho_+$, whereas GAD maintains high bandit accuracy ($0.82$) and complete threat avoidance ($0.00$ hits) driven by amplified $\rho_-$ and $\kappa$. Similarly, both ADHD and SCZ exhibit Go/No-Go disinhibition and Stroop interference, yet ADHD is dominated by temporal discounting ($\gamma=0.72$, $k=0.110$) whereas SCZ is dominated by aberrant salience ($10.77$ distractor visits/ep), working memory fragmentation, and supercritical recurrent weights.
+
+Second, \textbf{ANN weight distributions encode compensatory adaptation as well as pathology}. When trained under inhibitory loss ($g_{\text{inh}} < 1$) and pruning ($\psi = 0.35$), RNNs inflate remaining excitatory weights to preserve signal propagation, driving $\rho(W_{\text{rec}})$ to $2.28$ and flattening weight kurtosis to $-0.31$. Yet counterfactual perturbations confirm that pruning and E/I loss alone—even prior to compensatory plasticity—sufficiently reproduce load-dependent working memory failure.
+
+Third, \textbf{continuous severity sweeps bridge categorical and dimensional nosology}. The single confusion-matrix overlap between GAD and MDD (1/15 GAD subjects) reflects genuine proximity along an internalizing reward/threat axis in PC1--PC2 space, while the sharp phase transitions in Figure~\ref{fig:severity}C--D illustrate how gradual neurobiological drift can precipitate sudden clinical decompensation once circuit stability or valuation thresholds are crossed.
+
+\section{Limitations, Ethics, and Clinical Scope}
+Several methodological boundaries merit explicit note. First, our networks use rate-coded \texttt{tanh} units and compact MLPs rather than biophysically detailed spiking neurons or multi-compartment dendritic models; parameter mappings (e.g., $g_{\text{inh}}$, $\sigma_{\text{sal}}$) represent functional abstractions of neuromodulatory systems. Second, simulated phenotypes represent idealized canonical profiles rather than the full heterogeneity and comorbidity observed in patient populations. Third, \texttt{neurosim} is strictly a basic-science computational research tool: simulated biomarkers and classifiers are designed for hypothesis generation and mechanistic interpretability, not clinical diagnosis or patient triage. Future work should fit these parameterized architectures directly to human longitudinal behavioral datasets to test individual-level parameter recovery.
+
+\section{Conclusion}
+We presented an end-to-end computational psychiatry simulation framework integrating Dale-constrained E/I networks, online asymmetric Q-learning, and off-policy EI-DQN agents across five cognitive and spatial RL tasks. Simulated neurochemical and structural lesions reproduce hallmark double dissociations across MDD, ADHD, GAD, and schizophrenia with $98.7\%$ cross-validated separability, link supercritical weight spectra and pruning to load-dependent working memory loss, and reveal nonlinear severity thresholds. All code, seeds, statistical tables, and figure pipelines are open and deterministic for reproducible computational psychiatry research.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
