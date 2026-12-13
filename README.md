@@ -2,7 +2,7 @@
 
 **Simulating Cognitive & Behavioral Changes via Neurocomputationally Parameterized Artificial Neural Networks**
 
-An end-to-end computational psychiatry research codebase, multi-seed experimental pipeline, statistical analysis suite, and academic LaTeX manuscript exploring how simulated neurochemical imbalances, E/I inhibitory deficits, reward-pathway disruptions, and synaptic pruning alter decision-making, reinforcement learning, and ANN weight distributions across five phenotypes:
+An end-to-end computational psychiatry research codebase, multi-seed experimental pipeline, statistical analysis suite, extended mechanistic studies, and academic LaTeX manuscript exploring how simulated neurochemical imbalances, E/I inhibitory deficits, reward-pathway disruptions, and synaptic pruning alter decision-making, reinforcement learning, and ANN weight distributions across five phenotypes:
 
 - **Healthy Control (`control`)**
 - **Major Depressive Disorder (`depression` / MDD)**
@@ -14,9 +14,9 @@ An end-to-end computational psychiatry research codebase, multi-seed experimenta
 
 ## Research Questions
 
-1. **RQ1:** How do simulated neurochemical imbalances alter a network's decision-making and task performance across inhibitory, reversal, intertemporal, and spatial foraging tasks?
-2. **RQ2:** Can ANN weight distributions, spectral radii, and hidden-state geometry model the cognitive load shifts seen in clinical populations—and do post-hoc counterfactual weight perturbations reproduce those deficits?
-3. **RQ3:** What behavioral signatures emerge when simulating disorder-specific inhibitory deficits or reward-pathway disruptions, and how do they evolve along continuous severity trajectories?
+1. **RQ1:** How do simulated neurochemical imbalances alter a network's decision-making and task performance across inhibitory, reversal, intertemporal, risk-gambling, set-shifting, and spatial foraging tasks?
+2. **RQ2:** Can ANN weight distributions, spectral radii, hidden-state geometry, and capacity scaling model the cognitive load shifts seen in clinical populations—and do post-hoc counterfactual weight perturbations reproduce those deficits?
+3. **RQ3:** What behavioral signatures emerge when simulating disorder-specific inhibitory deficits or reward-pathway disruptions, how do they evolve across continuous severity and 2D comorbidity landscapes, which deficits are pharmacologically reversible, and are latent parameters identifiable?
 
 ---
 
@@ -34,21 +34,30 @@ An end-to-end computational psychiatry research codebase, multi-seed experimenta
 │   │   ├── delay_discounting.py     # Neural temporal valuation & hyperbolic k / AUC fit
 │   │   ├── stroop_wm.py             # Stroop conflict/threat bias + load-conditioned 1/2/3-Back RNN
 │   │   └── rl_gridworld.py          # 6x6 Approach-Avoidance Gridworld with Exploring-Starts EI-DQN
+│   ├── extended/
+│   │   ├── therapy.py               # Study 1: In silico pharmacological recovery & pruning ceiling
+│   │   ├── phase_landscapes.py      # Study 2: 2D comorbidity & E/I x pruning phase diagrams
+│   │   ├── benchmarks_scaling.py    # Study 3: IGT, WCST & RNN capacity scaling (H=32..128, 4-Back)
+│   │   ├── parameter_recovery.py    # Study 4: Latin-hypercube synthetic latent parameter recovery
+│   │   └── plotting_extended.py     # Figures 7-10 (300 DPI PNG + vector PDF)
 │   ├── weight_analysis.py           # Spectral radius, kurtosis, E/I norm ratio, PR & counterfactuals
 │   ├── statistics.py                # Welch t-tests, Holm-Bonferroni, Cohen's d, PCA, 5-fold CV, LaTeX tables
-│   └── plotting.py                  # 6 publication-quality multi-panel figures (PNG + PDF)
+│   └── plotting.py                  # Figures 1-6 (300 DPI PNG + vector PDF)
 ├── scripts/
-│   └── run_experiments.py           # Reproducible CLI pipeline
+│   ├── run_experiments.py           # Core reproducible CLI pipeline
+│   └── run_extended_studies.py      # Extended Studies 1-4 CLI (--mode fast / standard / overnight)
 ├── results/
-│   ├── raw/                         # Per-seed CSVs (subject_metrics, severity_sweep, counterfactuals)
+│   ├── raw/                         # Core per-seed CSVs (50 seeds/phenotype + 15-seed sweep)
 │   ├── tables/                      # summary_stats.csv & separability_report.json
-│   └── figures/                     # fig1..fig6 (.png at 300 DPI + .pdf)
+│   ├── extended/                    # Extended study CSVs & parameter_recovery_summary.json
+│   └── figures/                     # fig1..fig10 (.png at 300 DPI + .pdf)
 ├── paper/
 │   ├── main.tex                     # Full two-column academic LaTeX manuscript
-│   ├── references.bib               # Verified computational psychiatry bibliography (21 citations)
+│   ├── references.bib               # Verified computational psychiatry bibliography (23 citations)
 │   └── tables/                      # Auto-generated booktabs LaTeX tables
 └── tests/
-    └── test_neurosim.py             # Determinism, E/I law, task smoke, & paper integrity tests
+    ├── test_neurosim.py             # Determinism, E/I law, core task smoke, & paper integrity tests
+    └── test_extended.py             # Extended Studies 1-4 smoke & artifact checks
 ```
 
 ---
@@ -62,30 +71,39 @@ uv sync --python 3.12
 # 2. Run automated test suite
 uv run pytest -v
 
-# 3. Run fast smoke verification (~2 min)
-uv run python scripts/run_experiments.py --fast
+# 3. Core Cohort (50 seeds/phenotype, 15-seed severity sweep)
+uv run python -u scripts/run_experiments.py --seeds 50 --sweep-seeds 15
 
-# 4. Run full multi-seed cohort + severity sweep + figures + LaTeX tables
-uv run python scripts/run_experiments.py --seeds 15 --sweep-seeds 5
+# 4. Extended Studies 1-4 (standard ~10 min, or overnight ~2-4 hours)
+uv run python -u scripts/run_extended_studies.py --mode standard
+uv run python -u scripts/run_extended_studies.py --mode overnight
 ```
 
 ---
 
-## Key Empirical Findings (`N = 75` Simulated Subjects, 15 Seeds × 5 Phenotypes)
+## Key Empirical Findings
+
+### Core Study (`N = 250` Simulated Subjects, 50 Seeds × 5 Phenotypes)
 
 | Metric | Control | MDD | ADHD | GAD | SCZ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Go/No-Go $d'$** | $1.94 \pm 0.23$ | $1.56 \pm 0.21$ | $1.05 \pm 0.16$ | $1.73 \pm 0.25$ | $1.17 \pm 0.13$ |
-| **Commission Error** | $0.24 \pm 0.07$ | $0.17 \pm 0.05$ | $0.60 \pm 0.05$ | $0.21 \pm 0.06$ | $0.55 \pm 0.05$ |
-| **Bandit Opt. Rate** | $0.82 \pm 0.03$ | $0.78 \pm 0.03$ | $0.69 \pm 0.04$ | $0.82 \pm 0.03$ | $0.71 \pm 0.04$ |
-| **Delay Disc. AUC** | $0.84 \pm 0.00$ | $0.63 \pm 0.01$ | $0.42 \pm 0.01$ | $0.72 \pm 0.01$ | $0.57 \pm 0.01$ |
-| **Stroop Cost** | $0.08 \pm 0.04$ | $0.10 \pm 0.04$ | $0.30 \pm 0.04$ | $0.09 \pm 0.05$ | $0.34 \pm 0.05$ |
-| **2-Back RNN Acc.** | $0.85 \pm 0.04$ | $0.82 \pm 0.03$ | $0.83 \pm 0.04$ | $0.87 \pm 0.04$ | $0.71 \pm 0.08$ |
-| **Gridworld Goal Rate** | $0.88 \pm 0.19$ | $0.00 \pm 0.01$ | $0.12 \pm 0.10$ | $0.03 \pm 0.10$ | $0.12 \pm 0.13$ |
-| **Spectral $\rho(W_{\text{rec}})$** | $1.13 \pm 0.20$ | $1.74 \pm 0.43$ | $1.56 \pm 0.39$ | $1.22 \pm 0.27$ | $2.28 \pm 0.42$ |
+| **Go/No-Go $d'$** | $1.94 \pm 0.23$ | $1.55 \pm 0.27$ | $1.05 \pm 0.22$ | $1.72 \pm 0.27$ | $1.13 \pm 0.23$ |
+| **Commission Error** | $0.25 \pm 0.07$ | $0.17 \pm 0.06$ | $0.61 \pm 0.06$ | $0.22 \pm 0.07$ | $0.57 \pm 0.07$ |
+| **Bandit Opt. Rate** | $0.82 \pm 0.04$ | $0.78 \pm 0.04$ | $0.70 \pm 0.04$ | $0.83 \pm 0.03$ | $0.71 \pm 0.04$ |
+| **Delay Disc. AUC** | $0.84 \pm 0.01$ | $0.63 \pm 0.01$ | $0.43 \pm 0.01$ | $0.72 \pm 0.01$ | $0.57 \pm 0.01$ |
+| **Stroop Cost** | $0.08 \pm 0.03$ | $0.10 \pm 0.04$ | $0.29 \pm 0.04$ | $0.09 \pm 0.04$ | $0.33 \pm 0.05$ |
+| **2-Back RNN Acc.** | $0.86 \pm 0.04$ | $0.81 \pm 0.03$ | $0.83 \pm 0.04$ | $0.87 \pm 0.04$ | $0.72 \pm 0.05$ |
+| **Gridworld Goal Rate** | $0.82 \pm 0.28$ | $0.02 \pm 0.05$ | $0.11 \pm 0.09$ | $0.02 \pm 0.07$ | $0.11 \pm 0.13$ |
+| **Spectral $\rho(W_{\text{rec}})$** | $1.16 \pm 0.21$ | $1.84 \pm 0.38$ | $1.50 \pm 0.40$ | $1.22 \pm 0.23$ | $2.14 \pm 0.39$ |
 
-- **Multivariate Separability:** 2D PCA explains **61.7%** of variance (PC1 = 45.4%, PC2 = 16.3%), and a stratified 5-fold cross-validated Ridge classifier achieves **98.7% accuracy** (74/75 subjects; Macro-F1 = 98.7%).
-- **Counterfactual Causality:** Post-hoc synaptic pruning ($\psi = 0.30$) on intact Control RNNs (without retraining) drops 2-back accuracy from `0.848` to `0.719` and 3-back from `0.724` to `0.610`, matching the trained SCZ cohort (`0.711` / `0.601`).
+- **Multivariate Separability:** 2D PCA explains **60.8%** of variance (PC1 = 44.0%, PC2 = 16.7%), and a stratified 5-fold cross-validated Ridge classifier achieves **98.4% accuracy** (246/250 subjects; Macro-F1 = 98.4%).
+- **Counterfactual Causality:** Post-hoc synaptic pruning ($\psi = 0.30$) on 50 intact Control RNNs (without retraining) drops 2-back accuracy from `0.858` to `0.730` and 3-back from `0.725` to `0.611`, matching the trained SCZ cohort (`0.715` / `0.602`).
+
+### Extended Studies 1–4 (`--mode standard`)
+- **Study 1 (In Silico Therapeutic Recovery):** Neuromodulatory restoration yields strong goal-directed recovery in **MDD + SSRI/DA** (`82.1%` goal, `99.6%` $d'$), **ADHD + Stimulant** (`107.1%` goal, `90.2%` $d'$), and **GAD + Anxiolytic** (`83.9%` goal, `84.6%` $d'$). In **SCZ**, both D2-only and D2+GABA eliminate aberrant distractor capture (`8.93 → 0.27 / 0.36` visits/ep), yet locked `35%` synaptic pruning caps Gridworld goal recovery at `23.8%–27.4%` (`0.30–0.33`).
+- **Study 2 (2D Phase Landscapes):** Maps the internalizing comorbidity valuation cliff (`goal_rate: 0.98 → 0.00`) and cortical E/I × pruning stability boundary ($\rho(W_{\text{rec}}) > 1.3$).
+- **Study 3 (IGT, WCST & RNN Capacity Scaling):** ADHD collapses on the Iowa Gambling Task (`+5.4` net score vs.\ Control `+69.4`); ADHD/SCZ exhibit elevated WCST set-loss errors (`3.3 / 3.1` vs.\ Control `0.0`); scaling RNN width ($H=32 \to 128$) amplifies supercritical E/I collapse in SCZ (`H=64` chance) and ADHD (`H=128` chance, $\rho = 14.71$), while hyper-inhibitory GAD preserves capacity up to 4-back.
+- **Study 4 (Latent Parameter Recovery, $N=55$):** 5-fold CV LOO-GCV Ridge achieves mean diagonal **$r = 0.76$** ($\gamma$: `0.99`, $g_{\text{inh}}$: `0.92`, $\psi$: `0.79`, $\rho_-$: `0.71`, $\rho_+$: `0.71`, $\sigma_{\text{sal}}$: `0.42`, all $p \le 0.001$).
 
 ---
 
@@ -99,6 +117,10 @@ uv run python scripts/run_experiments.py --seeds 15 --sweep-seeds 5
   - [Figure 4: RNN Weight Distributions, Spectral Radius & Counterfactuals](results/figures/fig4_weight_analysis.png)
   - [Figure 5: Continuous Severity Dose-Response Sweeps](results/figures/fig5_severity_sweep.png)
   - [Figure 6: Standardized Biomarker Fingerprints, PCA & 5-Fold CV](results/figures/fig6_behavioral_fingerprints.png)
+  - [Figure 7: In Silico Pharmacological Recovery & Pruning Ceilings](results/figures/fig7_therapy_recovery.png)
+  - [Figure 8: 2D Comorbidity & E/I × Pruning Phase Landscapes](results/figures/fig8_phase_landscapes.png)
+  - [Figure 9: IGT, WCST & E/I RNN Capacity Scaling (up to 4-Back)](results/figures/fig9_igt_wcst_scaling.png)
+  - [Figure 10: Continuous Latent Parameter Recovery & Identifiability](results/figures/fig10_parameter_recovery.png)
 
 ### Compiling the LaTeX Manuscript
 Upload `paper/` alongside `results/figures/*.pdf` to Overleaf, or compile locally with TeXLive/MiKTeX:

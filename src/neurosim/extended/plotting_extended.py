@@ -1,0 +1,272 @@
+"""Publication figures (Figures 7-10) for Extended Studies 1-4."""
+
+from __future__ import annotations
+
+import os
+import tempfile
+from pathlib import Path
+
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "mplconfig_neurosim"))
+
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+
+from neurosim.phenotypes import PHENOTYPE_ORDER, PHENOTYPES
+from neurosim.plotting import SHORT_LABELS, _configure_style, _save_fig
+
+
+def plot_fig7_therapy_recovery(therapy_df: pd.DataFrame, out_dir: Path) -> None:
+    """Figure 7: In silico pharmacological recovery across 5 treatment arms."""
+    _configure_style()
+    ctrl_df = therapy_df[therapy_df["stage"] == "Control"]
+    arms = [
+        "MDD + SSRI/DA",
+        "ADHD + Stimulant",
+        "GAD + Anxiolytic",
+        "SCZ + D2-Only",
+        "SCZ + D2+GABA",
+    ]
+    short_arms = ["MDD\n+SSRI/DA", "ADHD\n+Stim.", "GAD\n+Anxiol.", "SCZ\n+D2 Only", "SCZ\n+D2+GABA"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.4))
+    panels = [
+        ("d_prime", "A. Go/No-Go Sensitivity ($d'$)", "Sensitivity $d'$"),
+        ("nback_2_acc", "B. 2-Back Working Memory (Structural Pruning Ceiling)", "2-Back Accuracy"),
+        ("goal_rate", "C. RL Gridworld High-Value Goal Rate", "Goal Attainment Rate"),
+        ("distractor_visit_rate", "D. RL Gridworld Aberrant Distractor Capture", "Distractor Visits / Episode"),
+    ]
+
+    x = np.arange(len(arms))
+    w = 0.34
+
+    for ax, (col, title, ylabel) in zip(axes.flat, panels):
+        ctrl_m = float(ctrl_df[col].mean())
+        un_m, un_s, tr_m, tr_s = [], [], [], []
+        for arm in arms:
+            sub_u = therapy_df[(therapy_df["arm"] == arm) & (therapy_df["stage"] == "Untreated")][col]
+            sub_t = therapy_df[(therapy_df["arm"] == arm) & (therapy_df["stage"] == "Treated")][col]
+            un_m.append(float(sub_u.mean()))
+            un_s.append(float(sub_u.std() / np.sqrt(max(1, len(sub_u))) * 1.96))
+            tr_m.append(float(sub_t.mean()))
+            tr_s.append(float(sub_t.std() / np.sqrt(max(1, len(sub_t))) * 1.96))
+
+        ax.bar(x - w / 2, un_m, w, yerr=un_s, capsize=3, label="Untreated", color="#C0392B", alpha=0.85)
+        ax.bar(x + w / 2, tr_m, w, yerr=tr_s, capsize=3, label="Treated", color="#2E8B57", alpha=0.88)
+        ax.axhline(ctrl_m, color="#2B5C8F", linestyle="--", linewidth=1.4, label=f"Healthy Control ({ctrl_m:.2f})")
+        ax.set_xticks(x)
+        ax.set_xticklabels(short_arms)
+        ax.set_ylabel(ylabel)
+        ax.set_title(title)
+        ax.legend(loc="best", frameon=True, fontsize=8.0)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig7_therapy_recovery")
+
+
+def plot_fig8_phase_landscapes(df_a: pd.DataFrame, df_b: pd.DataFrame, out_dir: Path) -> None:
+    """Figure 8: 2D Comorbidity & Cortical E/I x Pruning phase-transition landscapes."""
+    _configure_style()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.2))
+
+    # Panel A: Internalizing Comorbidity Plane
+    piv_goal = df_a.pivot(index="risk_aversion", columns="reward_sensitivity", values="goal_rate")
+    piv_short = df_a.pivot(index="risk_aversion", columns="reward_sensitivity", values="safe_shortcut_rate")
+    xs = piv_goal.columns.to_numpy(dtype=float)
+    ys = piv_goal.index.to_numpy(dtype=float)
+
+    im1 = ax1.imshow(
+        piv_goal.to_numpy(),
+        origin="lower",
+        aspect="auto",
+        extent=[xs.min(), xs.max(), ys.min(), ys.max()],
+        cmap="viridis",
+        vmin=0.0,
+        vmax=1.0,
+    )
+    cs1 = ax1.contour(xs, ys, piv_short.to_numpy(), levels=[0.50, 0.85], colors="white", linestyles=["--", ":"], linewidths=1.3)
+    ax1.clabel(cs1, fmt="Short=%.2f", fontsize=7.5, colors="white")
+
+    # Overlay phenotype coordinates
+    markers_a = [
+        ("Control", PHENOTYPES["control"].reward_sensitivity, PHENOTYPES["control"].risk_aversion, "#FFFFFF", "o"),
+        ("MDD", PHENOTYPES["depression"].reward_sensitivity, PHENOTYPES["depression"].risk_aversion, "#F39C12", "s"),
+        ("GAD", PHENOTYPES["anxiety"].reward_sensitivity, PHENOTYPES["anxiety"].risk_aversion, "#F1C40F", "^"),
+        ("Comorbid\nMDD+GAD", 0.55, 0.65, "#FF5252", "D"),
+    ]
+    for lbl, mx, my, col, mk in markers_a:
+        ax1.scatter([mx], [my], color=col, marker=mk, s=70, edgecolors="black", linewidth=1.0, zorder=5)
+        ax1.annotate(lbl, (mx, my), xytext=(6, 6), textcoords="offset points", color="white", fontsize=8.0, fontweight="bold")
+
+    cbar1 = fig.colorbar(im1, ax=ax1, shrink=0.9)
+    cbar1.set_label("Gridworld Goal Rate")
+    ax1.set_xlabel("Reward Sensitivity ($\\rho_+$)")
+    ax1.set_ylabel("Risk / Threat Aversion ($\\kappa$)")
+    ax1.set_title("A. Internalizing Comorbidity Phase Landscape")
+
+    # Panel B: Cortical E/I x Pruning Plane
+    piv_nb2 = df_b.pivot(index="pruning_rate", columns="inhibitory_gain", values="nback_2_acc")
+    piv_rho = df_b.pivot(index="pruning_rate", columns="inhibitory_gain", values="spectral_radius")
+    xs_b = piv_nb2.columns.to_numpy(dtype=float)
+    ys_b = piv_nb2.index.to_numpy(dtype=float)
+
+    im2 = ax2.imshow(
+        piv_nb2.to_numpy(),
+        origin="lower",
+        aspect="auto",
+        extent=[xs_b.min(), xs_b.max(), ys_b.min(), ys_b.max()],
+        cmap="magma",
+        vmin=0.55,
+        vmax=0.92,
+    )
+    cs2 = ax2.contour(xs_b, ys_b, piv_rho.to_numpy(), levels=[1.3, 1.8], colors="cyan", linestyles=["--", ":"], linewidths=1.3)
+    ax2.clabel(cs2, fmt="$\\rho$=%.1f", fontsize=7.5, colors="cyan")
+
+    markers_b = [
+        ("Control", PHENOTYPES["control"].inhibitory_gain, PHENOTYPES["control"].pruning_rate, "#FFFFFF", "o"),
+        ("ADHD", PHENOTYPES["adhd"].inhibitory_gain, PHENOTYPES["adhd"].pruning_rate, "#FFAB91", "s"),
+        ("SCZ", PHENOTYPES["schizophrenia"].inhibitory_gain, PHENOTYPES["schizophrenia"].pruning_rate, "#FF5252", "D"),
+        ("GAD", min(1.24, PHENOTYPES["anxiety"].inhibitory_gain), PHENOTYPES["anxiety"].pruning_rate, "#FFD54F", "^"),
+    ]
+    for lbl, mx, my, col, mk in markers_b:
+        ax2.scatter([mx], [my], color=col, marker=mk, s=70, edgecolors="black", linewidth=1.0, zorder=5)
+        ax2.annotate(lbl, (mx, my), xytext=(-14, 7), textcoords="offset points", color="white", fontsize=8.0, fontweight="bold")
+
+    cbar2 = fig.colorbar(im2, ax=ax2, shrink=0.9)
+    cbar2.set_label("2-Back Working Memory Accuracy")
+    ax2.set_xlabel("GABAergic Inhibitory Gain ($g_{\\mathrm{inh}}$)")
+    ax2.set_ylabel("Synaptic Pruning Rate ($\\psi$)")
+    ax2.set_title("B. Cortical E/I $\\times$ Structural Pruning Phase Landscape")
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig8_phase_landscapes")
+
+
+def plot_fig9_igt_wcst_scaling(bench_df: pd.DataFrame, scale_df: pd.DataFrame, out_dir: Path) -> None:
+    """Figure 9: Iowa Gambling Task, WCST, and E/I RNN scaling up to 4-back."""
+    _configure_style()
+    fig, axes = plt.subplots(1, 3, figsize=(14.2, 4.6))
+    labels = [SHORT_LABELS[p] for p in PHENOTYPE_ORDER]
+    x = np.arange(len(PHENOTYPE_ORDER))
+
+    # Panel A: IGT Net Score
+    ax = axes[0]
+    net_m = [bench_df[bench_df["phenotype"] == p]["igt_net_score"].mean() for p in PHENOTYPE_ORDER]
+    net_s = [bench_df[bench_df["phenotype"] == p]["igt_net_score"].std() / np.sqrt(max(1, len(bench_df[bench_df["phenotype"] == p]))) * 1.96 for p in PHENOTYPE_ORDER]
+    colors = [PHENOTYPES[p].color for p in PHENOTYPE_ORDER]
+    ax.bar(x, net_m, yerr=net_s, capsize=3, color=colors, alpha=0.9)
+    ax.axhline(0.0, color="gray", linestyle="--", linewidth=0.9)
+    for i, p in enumerate(PHENOTYPE_ORDER):
+        adv = bench_df[bench_df["phenotype"] == p]["igt_advantageous_rate"].mean()
+        y_off = net_m[i] + net_s[i] + 2.0 if net_m[i] >= 0 else net_m[i] - net_s[i] - 5.0
+        ax.text(i, y_off, f"{100 * adv:.0f}%", ha="center", fontsize=7.8)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("IGT Net Score (Good $-$ Bad Decks)")
+    ax.set_title("A. Iowa Gambling Task (Risk & Reward)")
+
+    # Panel B: WCST Perseverative & Set-Loss Errors
+    ax = axes[1]
+    w = 0.35
+    per_m = [bench_df[bench_df["phenotype"] == p]["wcst_perseverative_errors"].mean() for p in PHENOTYPE_ORDER]
+    per_s = [bench_df[bench_df["phenotype"] == p]["wcst_perseverative_errors"].std() / np.sqrt(max(1, len(bench_df[bench_df["phenotype"] == p]))) * 1.96 for p in PHENOTYPE_ORDER]
+    set_m = [bench_df[bench_df["phenotype"] == p]["wcst_set_loss_errors"].mean() for p in PHENOTYPE_ORDER]
+    set_s = [bench_df[bench_df["phenotype"] == p]["wcst_set_loss_errors"].std() / np.sqrt(max(1, len(bench_df[bench_df["phenotype"] == p]))) * 1.96 for p in PHENOTYPE_ORDER]
+    ax.bar(x - w / 2, per_m, w, yerr=per_s, capsize=3, label="Perseverative Err.", color="#E07A5F")
+    ax.bar(x + w / 2, set_m, w, yerr=set_s, capsize=3, label="Set-Loss Err.", color="#6C5B7B")
+    for i, p in enumerate(PHENOTYPE_ORDER):
+        cat = bench_df[bench_df["phenotype"] == p]["wcst_categories"].mean()
+        ax.text(i, max(per_m[i] + per_s[i], set_m[i] + set_s[i]) + 0.35, f"{cat:.1f} cat", ha="center", fontsize=7.8)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0.0, max(per_m) + 3.2)
+    ax.set_ylabel("Error Count (64 Trials)")
+    ax.set_title("B. Wisconsin Card Sorting Test (Set-Shifting)")
+    ax.legend(loc="upper right", frameon=True, fontsize=8.0)
+
+    # Panel C: RNN Scaling (Hidden Dim vs 3-Back & 4-Back)
+    ax = axes[2]
+    h_dims = sorted(scale_df["hidden_dim"].unique())
+    for p in PHENOTYPE_ORDER:
+        sub = scale_df[scale_df["phenotype"] == p]
+        m3 = [sub[sub["hidden_dim"] == h]["nback_3_acc"].mean() for h in h_dims]
+        m4 = [sub[sub["hidden_dim"] == h]["nback_4_acc"].mean() for h in h_dims]
+        ax.plot(h_dims, m3, marker="o", color=PHENOTYPES[p].color, linewidth=1.9, label=f"{SHORT_LABELS[p]} (3-Bk)")
+        ax.plot(h_dims, m4, marker="s", linestyle="--", color=PHENOTYPES[p].color, linewidth=1.3, alpha=0.72)
+    ax.axhline(0.5, color="gray", linestyle=":", linewidth=0.9)
+    ax.set_xticks(h_dims)
+    ax.set_xlabel("RNN Hidden Units $H$ (Solid=3-Back, Dashed=4-Back)")
+    ax.set_ylabel("N-Back Match Accuracy")
+    ax.set_title("C. E/I RNN Capacity Scaling (3- & 4-Back)")
+    ax.legend(loc="lower right", ncol=2, frameon=True, fontsize=7.2)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig9_igt_wcst_scaling")
+
+
+def plot_fig10_parameter_recovery(
+    rec_df: pd.DataFrame,
+    rec_summary: dict[str, object],
+    out_dir: Path,
+) -> None:
+    """Figure 10: Continuous latent parameter recovery scatter plots & identifiability matrix."""
+    _configure_style()
+    param_names: list[str] = list(rec_summary["param_names"])  # type: ignore[arg-type]
+    pretty = {
+        "reward_sensitivity": "Reward Gain ($\\rho_+$)",
+        "punishment_sensitivity": "Punish. Gain ($\\rho_-$)",
+        "discount_factor": "Discount ($\\gamma$)",
+        "inhibitory_gain": "Inhib. Gain ($g_{\\mathrm{inh}}$)",
+        "pruning_rate": "Pruning Rate ($\\psi$)",
+        "salience_noise": "Salience Noise ($\\sigma_{\\mathrm{sal}}$)",
+    }
+    stats_lookup = {s["parameter"]: s for s in rec_summary["recovery_stats"]}  # type: ignore[index]
+
+    fig = plt.figure(figsize=(14.4, 6.4))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1.0, 1.0, 1.0, 1.35], wspace=0.34, hspace=0.38)
+
+    for idx, pname in enumerate(param_names):
+        r_idx, c_idx = divmod(idx, 3)
+        ax = fig.add_subplot(gs[r_idx, c_idx])
+        yt = rec_df[f"true_{pname}"].to_numpy()
+        yp = rec_df[f"pred_{pname}"].to_numpy()
+        lo = min(float(yt.min()), float(yp.min()))
+        hi = max(float(yt.max()), float(yp.max()))
+        ax.plot([lo, hi], [lo, hi], color="gray", linestyle="--", linewidth=1.0)
+        ax.scatter(yt, yp, color="#2B5C8F", s=24, alpha=0.80, edgecolors="white", linewidth=0.4)
+        st = stats_lookup[pname]
+        ax.set_title(f"{pretty[pname]}\n$r={st['pearson_r']:.2f}$, $R^2={st['r2']:.2f}$", fontsize=9.0)
+        ax.set_xlabel("True", fontsize=8.2)
+        ax.set_ylabel("Recovered", fontsize=8.2)
+
+    ax_hm = fig.add_subplot(gs[:, 3])
+    mat = np.asarray(rec_summary["identifiability_matrix"], dtype=float)
+    short_p = ["$\\rho_+$", "$\\rho_-$", "$\\gamma$", "$g_{\\mathrm{inh}}$", "$\\psi$", "$\\sigma_{\\mathrm{sal}}$"]
+    sns.heatmap(
+        mat,
+        ax=ax_hm,
+        cmap="coolwarm",
+        center=0.0,
+        vmin=-1.0,
+        vmax=1.0,
+        annot=True,
+        fmt=".2f",
+        square=True,
+        xticklabels=short_p,
+        yticklabels=short_p,
+        cbar_kws={"label": "Pearson $r$", "shrink": 0.78},
+    )
+    ax_hm.set_xlabel("Recovered Parameter $\\hat{\\theta}_k$")
+    ax_hm.set_ylabel("True Parameter $\\theta_j$")
+    ax_hm.set_title(
+        f"Identifiability Matrix\n(Mean diag $r={rec_summary['mean_pearson_r']:.2f}$, $N={rec_summary['n_subjects']}$)",
+        fontsize=9.8,
+    )
+
+    fig.subplots_adjust(left=0.06, right=0.97, top=0.89, bottom=0.10)
+    _save_fig(fig, out_dir, "fig10_parameter_recovery")

@@ -1,0 +1,19 @@
+"""Extended computational psychiatry research studies (Studies 1-4)."""
+
+from neurosim.extended.benchmarks_scaling import (
+    run_igt_task,
+    run_scaling_study,
+    run_wcst_task,
+)
+from neurosim.extended.parameter_recovery import run_parameter_recovery_study
+from neurosim.extended.phase_landscapes import run_phase_landscapes_study
+from neurosim.extended.therapy import run_therapy_recovery_study
+
+__all__ = [
+    "run_therapy_recovery_study",
+    "run_phase_landscapes_study",
+    "run_igt_task",
+    "run_wcst_task",
+    "run_scaling_study",
+    "run_parameter_recovery_study",
+]
