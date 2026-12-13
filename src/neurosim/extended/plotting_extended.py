@@ -270,3 +270,103 @@ def plot_fig10_parameter_recovery(
 
     fig.subplots_adjust(left=0.06, right=0.97, top=0.89, bottom=0.10)
     _save_fig(fig, out_dir, "fig10_parameter_recovery")
+
+
+def plot_fig11_rnn_vs_transformer(
+    comp_df: pd.DataFrame,
+    cf_df: pd.DataFrame,
+    out_dir: Path,
+) -> None:
+    """Figure 11: Biological E/I RNNs vs. Causal Transformers across N-Back, Stroop, Bandit & lesions."""
+    _configure_style()
+    fig, axes = plt.subplots(2, 2, figsize=(13.2, 8.8))
+    x = np.arange(len(PHENOTYPE_ORDER))
+    labels = [SHORT_LABELS[p] for p in PHENOTYPE_ORDER]
+    rnn_df = comp_df[comp_df["architecture"] == "EI_RNN"]
+    tf_df = comp_df[comp_df["architecture"] == "Causal_Transformer"]
+
+    def _stats(sub: pd.DataFrame, col: str) -> tuple[list[float], list[float]]:
+        ms, cis = [], []
+        for p in PHENOTYPE_ORDER:
+            s = sub[sub["phenotype"] == p][col]
+            ms.append(float(s.mean()))
+            cis.append(float(s.std() / np.sqrt(max(1, len(s))) * 1.96))
+        return ms, cis
+
+    # Panel A: 3-Back & 4-Back Working Memory Accuracy (E/I RNN vs Causal Transformer)
+    ax = axes[0, 0]
+    w = 0.20
+    r3_m, r3_c = _stats(rnn_df, "nback_3_acc")
+    t3_m, t3_c = _stats(tf_df, "nback_3_acc")
+    r4_m, r4_c = _stats(rnn_df, "nback_4_acc")
+    t4_m, t4_c = _stats(tf_df, "nback_4_acc")
+
+    ax.bar(x - 1.5 * w, r3_m, w, yerr=r3_c, capsize=2, label="E/I RNN (3-Bk)", color="#2B5C8F", alpha=0.92)
+    ax.bar(x - 0.5 * w, t3_m, w, yerr=t3_c, capsize=2, label="Transformer (3-Bk)", color="#E07A5F", alpha=0.92)
+    ax.bar(x + 0.5 * w, r4_m, w, yerr=r4_c, capsize=2, label="E/I RNN (4-Bk)", color="#6C8EB5", alpha=0.88)
+    ax.bar(x + 1.5 * w, t4_m, w, yerr=t4_c, capsize=2, label="Transformer (4-Bk)", color="#F0B29F", alpha=0.88)
+    ax.axhline(0.5, color="gray", linestyle=":", linewidth=1.0, label="Chance (0.50)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0.42, 1.05)
+    ax.set_ylabel("N-Back Match Accuracy")
+    ax.set_title("A. Working Memory: E/I RNN (H=64) vs. Causal Transformer")
+    ax.legend(loc="upper right", ncol=2, frameon=True, fontsize=7.6)
+
+    # Panel B: Stroop Interference Cost & Reversal Bandit Optimal Rate
+    ax = axes[0, 1]
+    sr_m, sr_c = _stats(rnn_df, "stroop_interference_cost")
+    st_m, st_c = _stats(tf_df, "stroop_interference_cost")
+    br_m, br_c = _stats(rnn_df, "bandit_optimal_rate")
+    bt_m, bt_c = _stats(tf_df, "bandit_optimal_rate")
+
+    ax.bar(x - 1.5 * w, sr_m, w, yerr=sr_c, capsize=2, label="E/I Stroop Cost", color="#C0392B", alpha=0.88)
+    ax.bar(x - 0.5 * w, st_m, w, yerr=st_c, capsize=2, label="TF Stroop Cost", color="#E67E22", alpha=0.88)
+    ax.bar(x + 0.5 * w, br_m, w, yerr=br_c, capsize=2, label="E/I Bandit Opt.", color="#2E8B57", alpha=0.88)
+    ax.bar(x + 1.5 * w, bt_m, w, yerr=bt_c, capsize=2, label="TF Bandit Opt.", color="#52BE80", alpha=0.88)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0.0, 1.05)
+    ax.set_ylabel("Rate / Accuracy Cost")
+    ax.set_title("B. Cognitive Conflict (Stroop) & Reversal Bandit")
+    ax.legend(loc="upper right", ncol=2, frameon=True, fontsize=7.6)
+
+    # Panel C: Transformer Internal Attention Entropy & Distractor Attention Mass
+    ax = axes[1, 0]
+    ent_m, ent_c = _stats(tf_df, "attn_entropy")
+    w_m, w_c = _stats(tf_df, "word_attn_mass")
+    th_m, th_c = _stats(tf_df, "threat_attn_mass")
+
+    w3 = 0.26
+    ax.bar(x - w3, ent_m, w3, yerr=ent_c, capsize=3, label="N-Back Attn. Entropy (nats)", color="#6C5B7B", alpha=0.90)
+    ax.bar(x, w_m, w3, yerr=w_c, capsize=3, label="Stroop Word Attn. Mass", color="#E07A5F", alpha=0.90)
+    ax.bar(x + w3, th_m, w3, yerr=th_c, capsize=3, label="Threat Token Attn. Mass", color="#D4A017", alpha=0.90)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("Entropy (nats) / Attention Weight")
+    ax.set_title("C. Causal Transformer Internal Attention Biomarkers")
+    ax.legend(loc="upper right", frameon=True, fontsize=8.0)
+
+    # Panel D: Counterfactual Transformer Perturbations (3-Back Accuracy, No Retraining)
+    ax = axes[1, 1]
+    pert_colors = {
+        "Weight/Head Pruning": "#C0392B",
+        "KV-Cache Decay": "#E07A5F",
+        "Attention Salience Noise": "#6C5B7B",
+        "Residual Stream Noise": "#D4A017",
+    }
+    for pname, col in pert_colors.items():
+        sub = cf_df[cf_df["perturbation"] == pname]
+        lvs = sorted(sub["level"].unique())
+        norm_x = np.linspace(0.0, 1.0, len(lvs))
+        ms = [float(sub[sub["level"] == lv]["nback_3_acc"].mean()) for lv in lvs]
+        cis = [float(sub[sub["level"] == lv]["nback_3_acc"].std() / np.sqrt(max(1, len(sub[sub["level"] == lv]))) * 1.96) for lv in lvs]
+        ax.errorbar(norm_x, ms, yerr=cis, marker="^", capsize=3, color=col, linewidth=1.9, label=pname)
+    ax.axhline(0.5, color="gray", linestyle=":", linewidth=1.0)
+    ax.set_xlabel("Normalized Lesion Intensity (0 = Intact Healthy Transformer)")
+    ax.set_ylabel("3-Back Accuracy (No Retraining)")
+    ax.set_title("D. Counterfactual Causal Transformer Lesions")
+    ax.legend(loc="lower left", frameon=True, fontsize=8.0)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig11_rnn_vs_transformer")

@@ -8,6 +8,7 @@ from neurosim.extended.benchmarks_scaling import (
 from neurosim.extended.parameter_recovery import run_parameter_recovery_study
 from neurosim.extended.phase_landscapes import run_phase_landscapes_study
 from neurosim.extended.therapy import run_therapy_recovery_study
+from neurosim.extended.transformer_comparison import run_study5_rnn_vs_transformer
 
 __all__ = [
     "run_therapy_recovery_study",
@@ -16,4 +17,5 @@ __all__ = [
     "run_wcst_task",
     "run_scaling_study",
     "run_parameter_recovery_study",
+    "run_study5_rnn_vs_transformer",
 ]

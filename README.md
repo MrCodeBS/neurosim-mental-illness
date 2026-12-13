@@ -39,21 +39,23 @@ An end-to-end computational psychiatry research codebase, multi-seed experimenta
 │   │   ├── phase_landscapes.py      # Study 2: 2D comorbidity & E/I x pruning phase diagrams
 │   │   ├── benchmarks_scaling.py    # Study 3: IGT, WCST & RNN capacity scaling (H=32..128, 4-Back)
 │   │   ├── parameter_recovery.py    # Study 4: Latin-hypercube synthetic latent parameter recovery
-│   │   └── plotting_extended.py     # Figures 7-10 (300 DPI PNG + vector PDF)
+│   │   ├── transformer_comparison.py# Study 5: Biological E/I RNNs vs. Causal Transformers
+│   │   └── plotting_extended.py     # Figures 7-11 (300 DPI PNG + vector PDF)
 │   ├── weight_analysis.py           # Spectral radius, kurtosis, E/I norm ratio, PR & counterfactuals
 │   ├── statistics.py                # Welch t-tests, Holm-Bonferroni, Cohen's d, PCA, 5-fold CV, LaTeX tables
 │   └── plotting.py                  # Figures 1-6 (300 DPI PNG + vector PDF)
 ├── scripts/
 │   ├── run_experiments.py           # Core reproducible CLI pipeline
-│   └── run_extended_studies.py      # Extended Studies 1-4 CLI (--mode fast / standard / overnight)
+│   ├── run_extended_studies.py      # Extended Studies 1-4 CLI (--mode fast / standard / overnight)
+│   └── run_study5_transformer.py    # Study 5 (E/I RNN vs. Causal Transformer) CLI (--mode fast / standard / overnight)
 ├── results/
 │   ├── raw/                         # Core per-seed CSVs (50 seeds/phenotype + 15-seed sweep)
 │   ├── tables/                      # summary_stats.csv & separability_report.json
-│   ├── extended/                    # Extended study CSVs & parameter_recovery_summary.json
-│   └── figures/                     # fig1..fig10 (.png at 300 DPI + .pdf)
+│   ├── extended/                    # Extended study CSVs & JSON summaries (Studies 1-5)
+│   └── figures/                     # fig1..fig11 (.png at 300 DPI + .pdf)
 ├── paper/
 │   ├── main.tex                     # Full two-column academic LaTeX manuscript
-│   ├── references.bib               # Verified computational psychiatry bibliography (23 citations)
+│   ├── references.bib               # Verified computational psychiatry bibliography (24 citations)
 │   └── tables/                      # Auto-generated booktabs LaTeX tables
 └── tests/
     ├── test_neurosim.py             # Determinism, E/I law, core task smoke, & paper integrity tests
@@ -77,6 +79,9 @@ uv run python -u scripts/run_experiments.py --seeds 50 --sweep-seeds 15
 # 4. Extended Studies 1-4 (standard ~10 min, or overnight ~2-4 hours)
 uv run python -u scripts/run_extended_studies.py --mode standard
 uv run python -u scripts/run_extended_studies.py --mode overnight
+
+# 5. Study 5: Biological E/I RNNs vs. Causal Transformers (~5.5 min)
+uv run python -u scripts/run_study5_transformer.py --mode standard
 ```
 
 ---
@@ -99,11 +104,12 @@ uv run python -u scripts/run_extended_studies.py --mode overnight
 - **Multivariate Separability:** 2D PCA explains **60.8%** of variance (PC1 = 44.0%, PC2 = 16.7%), and a stratified 5-fold cross-validated Ridge classifier achieves **98.4% accuracy** (246/250 subjects; Macro-F1 = 98.4%).
 - **Counterfactual Causality:** Post-hoc synaptic pruning ($\psi = 0.30$) on 50 intact Control RNNs (without retraining) drops 2-back accuracy from `0.858` to `0.730` and 3-back from `0.725` to `0.611`, matching the trained SCZ cohort (`0.715` / `0.602`).
 
-### Extended Studies 1–4 (`--mode standard`)
+### Extended Studies 1–5 (`--mode standard`)
 - **Study 1 (In Silico Therapeutic Recovery):** Neuromodulatory restoration yields strong goal-directed recovery in **MDD + SSRI/DA** (`82.1%` goal, `99.6%` $d'$), **ADHD + Stimulant** (`107.1%` goal, `90.2%` $d'$), and **GAD + Anxiolytic** (`83.9%` goal, `84.6%` $d'$). In **SCZ**, both D2-only and D2+GABA eliminate aberrant distractor capture (`8.93 → 0.27 / 0.36` visits/ep), yet locked `35%` synaptic pruning caps Gridworld goal recovery at `23.8%–27.4%` (`0.30–0.33`).
 - **Study 2 (2D Phase Landscapes):** Maps the internalizing comorbidity valuation cliff (`goal_rate: 0.98 → 0.00`) and cortical E/I × pruning stability boundary ($\rho(W_{\text{rec}}) > 1.3$).
 - **Study 3 (IGT, WCST & RNN Capacity Scaling):** ADHD collapses on the Iowa Gambling Task (`+5.4` net score vs.\ Control `+69.4`); ADHD/SCZ exhibit elevated WCST set-loss errors (`3.3 / 3.1` vs.\ Control `0.0`); scaling RNN width ($H=32 \to 128$) amplifies supercritical E/I collapse in SCZ (`H=64` chance) and ADHD (`H=128` chance, $\rho = 14.71$), while hyper-inhibitory GAD preserves capacity up to 4-back.
 - **Study 4 (Latent Parameter Recovery, $N=55$):** 5-fold CV LOO-GCV Ridge achieves mean diagonal **$r = 0.76$** ($\gamma$: `0.99`, $g_{\text{inh}}$: `0.92`, $\psi$: `0.79`, $\rho_-$: `0.71`, $\rho_+$: `0.71`, $\sigma_{\text{sal}}$: `0.42`, all $p \le 0.001$).
+- **Study 5 (Biological E/I RNNs vs.\ Causal Transformers, $N=10$ seeds):** Both architectures exhibit parallel Stroop interference (`0.29 / 0.34` E/I vs.\ `0.25 / 0.29` Transformer in ADHD/SCZ) and Reversal Bandit drops (`0.70 / 0.73` vs.\ `0.58 / 0.60`), while ADHD/SCZ Transformers show compressed attention entropy (`1.01 / 1.11` vs.\ `1.35` nats). Post-hoc counterfactual lesions reveal an architectural inversion: residual connections + LayerNorm insulate Transformers from `60%` weight pruning (`0.82 → 0.78` 3-back) and residual noise (`0.82 → 0.82`), whereas KV-cache decay (`0.50`) selectively collapses 3-/4-back (`0.82 → 0.58`, `0.83 → 0.57`) and attention entropy (`1.35 → 0.49` nats).
 
 ---
 
@@ -121,6 +127,7 @@ uv run python -u scripts/run_extended_studies.py --mode overnight
   - [Figure 8: 2D Comorbidity & E/I × Pruning Phase Landscapes](results/figures/fig8_phase_landscapes.png)
   - [Figure 9: IGT, WCST & E/I RNN Capacity Scaling (up to 4-Back)](results/figures/fig9_igt_wcst_scaling.png)
   - [Figure 10: Continuous Latent Parameter Recovery & Identifiability](results/figures/fig10_parameter_recovery.png)
+  - [Figure 11: Biological E/I RNNs vs. Causal Transformers](results/figures/fig11_rnn_vs_transformer.png)
 
 ### Compiling the LaTeX Manuscript
 Upload `paper/` alongside `results/figures/*.pdf` to Overleaf, or compile locally with TeXLive/MiKTeX:

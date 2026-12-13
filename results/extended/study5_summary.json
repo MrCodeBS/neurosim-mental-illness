@@ -1,0 +1,308 @@
+{
+  "mode": "standard",
+  "n_seeds": 10,
+  "means": [
+    {
+      "architecture": "Causal_Transformer",
+      "phenotype": "adhd",
+      "nback_1_acc": 0.9935,
+      "nback_2_acc": 0.9203,
+      "nback_3_acc": 0.7644,
+      "nback_4_acc": 0.6793,
+      "stroop_interference_cost": 0.2502,
+      "bandit_optimal_rate": 0.5808,
+      "attn_entropy": 1.0083,
+      "word_attn_mass": 0.2242,
+      "threat_attn_mass": 0.1998,
+      "spectral_radius": NaN
+    },
+    {
+      "architecture": "Causal_Transformer",
+      "phenotype": "anxiety",
+      "nback_1_acc": 0.9884,
+      "nback_2_acc": 0.8457,
+      "nback_3_acc": 0.8153,
+      "nback_4_acc": 0.8185,
+      "stroop_interference_cost": 0.0477,
+      "bandit_optimal_rate": 0.7379,
+      "attn_entropy": 1.3552,
+      "word_attn_mass": 0.2439,
+      "threat_attn_mass": 0.2094,
+      "spectral_radius": NaN
+    },
+    {
+      "architecture": "Causal_Transformer",
+      "phenotype": "control",
+      "nback_1_acc": 0.9866,
+      "nback_2_acc": 0.845,
+      "nback_3_acc": 0.8296,
+      "nback_4_acc": 0.8194,
+      "stroop_interference_cost": 0.029,
+      "bandit_optimal_rate": 0.7067,
+      "attn_entropy": 1.3488,
+      "word_attn_mass": 0.2491,
+      "threat_attn_mass": 0.2105,
+      "spectral_radius": NaN
+    },
+    {
+      "architecture": "Causal_Transformer",
+      "phenotype": "depression",
+      "nback_1_acc": 0.9847,
+      "nback_2_acc": 0.8443,
+      "nback_3_acc": 0.7638,
+      "nback_4_acc": 0.7424,
+      "stroop_interference_cost": 0.0375,
+      "bandit_optimal_rate": 0.6871,
+      "attn_entropy": 1.3723,
+      "word_attn_mass": 0.2335,
+      "threat_attn_mass": 0.2228,
+      "spectral_radius": NaN
+    },
+    {
+      "architecture": "Causal_Transformer",
+      "phenotype": "schizophrenia",
+      "nback_1_acc": 0.9496,
+      "nback_2_acc": 0.7953,
+      "nback_3_acc": 0.7382,
+      "nback_4_acc": 0.6983,
+      "stroop_interference_cost": 0.2918,
+      "bandit_optimal_rate": 0.5975,
+      "attn_entropy": 1.1052,
+      "word_attn_mass": 0.2323,
+      "threat_attn_mass": 0.2287,
+      "spectral_radius": NaN
+    },
+    {
+      "architecture": "EI_RNN",
+      "phenotype": "adhd",
+      "nback_1_acc": 0.8717,
+      "nback_2_acc": 0.7789,
+      "nback_3_acc": 0.662,
+      "nback_4_acc": 0.6023,
+      "stroop_interference_cost": 0.2899,
+      "bandit_optimal_rate": 0.7029,
+      "attn_entropy": NaN,
+      "word_attn_mass": NaN,
+      "threat_attn_mass": NaN,
+      "spectral_radius": 3.2754
+    },
+    {
+      "architecture": "EI_RNN",
+      "phenotype": "anxiety",
+      "nback_1_acc": 0.944,
+      "nback_2_acc": 0.8621,
+      "nback_3_acc": 0.7602,
+      "nback_4_acc": 0.6704,
+      "stroop_interference_cost": 0.0986,
+      "bandit_optimal_rate": 0.8312,
+      "attn_entropy": NaN,
+      "word_attn_mass": NaN,
+      "threat_attn_mass": NaN,
+      "spectral_radius": 2.4265
+    },
+    {
+      "architecture": "EI_RNN",
+      "phenotype": "control",
+      "nback_1_acc": 0.9399,
+      "nback_2_acc": 0.8556,
+      "nback_3_acc": 0.7223,
+      "nback_4_acc": 0.6262,
+      "stroop_interference_cost": 0.0945,
+      "bandit_optimal_rate": 0.8188,
+      "attn_entropy": NaN,
+      "word_attn_mass": NaN,
+      "threat_attn_mass": NaN,
+      "spectral_radius": 2.4089
+    },
+    {
+      "architecture": "EI_RNN",
+      "phenotype": "depression",
+      "nback_1_acc": 0.9164,
+      "nback_2_acc": 0.8245,
+      "nback_3_acc": 0.7027,
+      "nback_4_acc": 0.627,
+      "stroop_interference_cost": 0.1058,
+      "bandit_optimal_rate": 0.7812,
+      "attn_entropy": NaN,
+      "word_attn_mass": NaN,
+      "threat_attn_mass": NaN,
+      "spectral_radius": 3.4749
+    },
+    {
+      "architecture": "EI_RNN",
+      "phenotype": "schizophrenia",
+      "nback_1_acc": 0.6288,
+      "nback_2_acc": 0.5653,
+      "nback_3_acc": 0.5297,
+      "nback_4_acc": 0.5182,
+      "stroop_interference_cost": 0.3352,
+      "bandit_optimal_rate": 0.7258,
+      "attn_entropy": NaN,
+      "word_attn_mass": NaN,
+      "threat_attn_mass": NaN,
+      "spectral_radius": 4.9606
+    }
+  ],
+  "counterfactual_means": [
+    {
+      "perturbation": "Attention Salience Noise",
+      "level": 0.0,
+      "nback_2_acc": 0.8498,
+      "nback_3_acc": 0.8194,
+      "nback_4_acc": 0.8262,
+      "attn_entropy": 1.3513
+    },
+    {
+      "perturbation": "Attention Salience Noise",
+      "level": 0.15,
+      "nback_2_acc": 0.8333,
+      "nback_3_acc": 0.8146,
+      "nback_4_acc": 0.8152,
+      "attn_entropy": 1.3414
+    },
+    {
+      "perturbation": "Attention Salience Noise",
+      "level": 0.3,
+      "nback_2_acc": 0.8024,
+      "nback_3_acc": 0.7968,
+      "nback_4_acc": 0.7926,
+      "attn_entropy": 1.3123
+    },
+    {
+      "perturbation": "Attention Salience Noise",
+      "level": 0.5,
+      "nback_2_acc": 0.7563,
+      "nback_3_acc": 0.7566,
+      "nback_4_acc": 0.7589,
+      "attn_entropy": 1.2485
+    },
+    {
+      "perturbation": "Attention Salience Noise",
+      "level": 0.75,
+      "nback_2_acc": 0.7055,
+      "nback_3_acc": 0.7119,
+      "nback_4_acc": 0.7124,
+      "attn_entropy": 1.1457
+    },
+    {
+      "perturbation": "KV-Cache Decay",
+      "level": 0.0,
+      "nback_2_acc": 0.8498,
+      "nback_3_acc": 0.8194,
+      "nback_4_acc": 0.8262,
+      "attn_entropy": 1.3513
+    },
+    {
+      "perturbation": "KV-Cache Decay",
+      "level": 0.1,
+      "nback_2_acc": 0.8268,
+      "nback_3_acc": 0.8043,
+      "nback_4_acc": 0.7986,
+      "attn_entropy": 1.126
+    },
+    {
+      "perturbation": "KV-Cache Decay",
+      "level": 0.2,
+      "nback_2_acc": 0.7558,
+      "nback_3_acc": 0.7638,
+      "nback_4_acc": 0.7362,
+      "attn_entropy": 0.9112
+    },
+    {
+      "perturbation": "KV-Cache Decay",
+      "level": 0.35,
+      "nback_2_acc": 0.6356,
+      "nback_3_acc": 0.6686,
+      "nback_4_acc": 0.6348,
+      "attn_entropy": 0.6627
+    },
+    {
+      "perturbation": "KV-Cache Decay",
+      "level": 0.5,
+      "nback_2_acc": 0.5736,
+      "nback_3_acc": 0.5809,
+      "nback_4_acc": 0.5654,
+      "attn_entropy": 0.4852
+    },
+    {
+      "perturbation": "Residual Stream Noise",
+      "level": 0.0,
+      "nback_2_acc": 0.8508,
+      "nback_3_acc": 0.8198,
+      "nback_4_acc": 0.8263,
+      "attn_entropy": 1.3512
+    },
+    {
+      "perturbation": "Residual Stream Noise",
+      "level": 0.08,
+      "nback_2_acc": 0.8493,
+      "nback_3_acc": 0.8201,
+      "nback_4_acc": 0.8241,
+      "attn_entropy": 1.3524
+    },
+    {
+      "perturbation": "Residual Stream Noise",
+      "level": 0.16,
+      "nback_2_acc": 0.8477,
+      "nback_3_acc": 0.8207,
+      "nback_4_acc": 0.8246,
+      "attn_entropy": 1.3561
+    },
+    {
+      "perturbation": "Residual Stream Noise",
+      "level": 0.28,
+      "nback_2_acc": 0.8444,
+      "nback_3_acc": 0.8193,
+      "nback_4_acc": 0.8225,
+      "attn_entropy": 1.3663
+    },
+    {
+      "perturbation": "Residual Stream Noise",
+      "level": 0.45,
+      "nback_2_acc": 0.8383,
+      "nback_3_acc": 0.8168,
+      "nback_4_acc": 0.8197,
+      "attn_entropy": 1.3892
+    },
+    {
+      "perturbation": "Weight/Head Pruning",
+      "level": 0.0,
+      "nback_2_acc": 0.8498,
+      "nback_3_acc": 0.8194,
+      "nback_4_acc": 0.8262,
+      "attn_entropy": 1.3513
+    },
+    {
+      "perturbation": "Weight/Head Pruning",
+      "level": 0.15,
+      "nback_2_acc": 0.8496,
+      "nback_3_acc": 0.8184,
+      "nback_4_acc": 0.827,
+      "attn_entropy": 1.3541
+    },
+    {
+      "perturbation": "Weight/Head Pruning",
+      "level": 0.3,
+      "nback_2_acc": 0.8436,
+      "nback_3_acc": 0.8154,
+      "nback_4_acc": 0.8262,
+      "attn_entropy": 1.3737
+    },
+    {
+      "perturbation": "Weight/Head Pruning",
+      "level": 0.45,
+      "nback_2_acc": 0.827,
+      "nback_3_acc": 0.8093,
+      "nback_4_acc": 0.8178,
+      "attn_entropy": 1.4271
+    },
+    {
+      "perturbation": "Weight/Head Pruning",
+      "level": 0.6,
+      "nback_2_acc": 0.7956,
+      "nback_3_acc": 0.778,
+      "nback_4_acc": 0.7849,
+      "attn_entropy": 1.5402
+    }
+  ]
+}

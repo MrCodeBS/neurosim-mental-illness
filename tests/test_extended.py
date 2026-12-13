@@ -8,6 +8,12 @@ from neurosim.extended.benchmarks_scaling import run_igt_task, run_scaling_study
 from neurosim.extended.parameter_recovery import run_parameter_recovery_study
 from neurosim.extended.phase_landscapes import run_phase_landscapes_study
 from neurosim.extended.therapy import run_therapy_recovery_study
+from neurosim.extended.transformer_comparison import (
+    PerturbableCausalTransformer,
+    run_study5_rnn_vs_transformer,
+    run_transformer_bandit,
+    run_transformer_stroop,
+)
 from neurosim.phenotypes import PHENOTYPES
 
 
@@ -49,7 +55,33 @@ def test_extended_artifacts_exist_after_run() -> None:
         "fig8_phase_landscapes.png",
         "fig9_igt_wcst_scaling.png",
         "fig10_parameter_recovery.png",
+        "fig11_rnn_vs_transformer.png",
     ):
         assert (fig_dir / name).exists()
         assert (fig_dir / name.replace(".png", ".pdf")).exists()
     assert (root / "paper" / "tables" / "table_extended.tex").exists()
+    assert (root / "paper" / "tables" / "table_transformer.tex").exists()
+
+
+def test_study5_transformer_smoke() -> None:
+    import torch
+
+    ctrl = PHENOTYPES["control"]
+    tf = PerturbableCausalTransformer(input_dim=8, output_dim=2, d_model=32, n_layers=1, n_heads=4)
+    x = torch.randn(2, 6, 8)
+    logits, attn = tf(x, add_noise=False)
+    assert logits.shape == (2, 6, 2)
+    assert attn.shape == (2, 4, 6, 6)
+    tf.apply_pruning(0.4)
+    assert float((tf.blocks[0].attn.mask_q == 0).float().mean().item()) >= 0.35
+
+    st = run_transformer_stroop(ctrl, seed=701, train_steps=40, eval_trials=80)
+    assert 0.0 <= st["stroop_congruent_acc"] <= 1.0
+    assert 0.0 <= st["word_attn_mass"] <= 1.0
+
+    bd = run_transformer_bandit(ctrl, seed=702, n_trials=60, block_len=30)
+    assert 0.0 <= bd["bandit_optimal_rate"] <= 1.0
+
+    comp_df, cf_df = run_study5_rnn_vs_transformer(n_seeds=1, fast_mode=True)
+    assert len(comp_df) == 10  # 2 architectures x 5 phenotypes
+    assert len(cf_df) == 20    # 4 lesions x 5 levels

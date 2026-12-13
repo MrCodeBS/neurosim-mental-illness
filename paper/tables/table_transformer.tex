@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Cross-architecture comparison: Biological E/I networks ($H=64$ RNN) vs.\ Causal Transformers ($d_{\text{model}}=64$, 2 layers, 4 heads) across working memory, Stroop conflict, and reversal learning (mean $\pm$ SD).}
+\label{tab:rnn_vs_transformer}
+\begin{tabular}{llccccc}
+\toprule
+Metric & Architecture & Control & MDD & ADHD & GAD & SCZ \\
+\midrule
+3-Back Acc. & E/I RNN & $0.72 \pm 0.05$ & $0.70 \pm 0.06$ & $0.66 \pm 0.05$ & $0.76 \pm 0.03$ & $0.53 \pm 0.05$ \\
+3-Back Acc. & Transformer & $0.83 \pm 0.02$ & $0.76 \pm 0.01$ & $0.76 \pm 0.03$ & $0.82 \pm 0.03$ & $0.74 \pm 0.03$ \\
+4-Back Acc. & E/I RNN & $0.63 \pm 0.04$ & $0.63 \pm 0.03$ & $0.60 \pm 0.04$ & $0.67 \pm 0.04$ & $0.52 \pm 0.04$ \\
+4-Back Acc. & Transformer & $0.82 \pm 0.03$ & $0.74 \pm 0.04$ & $0.68 \pm 0.03$ & $0.82 \pm 0.04$ & $0.70 \pm 0.02$ \\
+Stroop Cost & E/I RNN & $0.09 \pm 0.05$ & $0.11 \pm 0.04$ & $0.29 \pm 0.04$ & $0.10 \pm 0.05$ & $0.34 \pm 0.05$ \\
+Stroop Cost & Transformer & $0.03 \pm 0.03$ & $0.04 \pm 0.04$ & $0.25 \pm 0.05$ & $0.05 \pm 0.04$ & $0.29 \pm 0.05$ \\
+Bandit Opt. & E/I RNN & $0.82 \pm 0.02$ & $0.78 \pm 0.02$ & $0.70 \pm 0.03$ & $0.83 \pm 0.03$ & $0.73 \pm 0.03$ \\
+Bandit Opt. & Transformer & $0.71 \pm 0.05$ & $0.69 \pm 0.05$ & $0.58 \pm 0.03$ & $0.74 \pm 0.04$ & $0.60 \pm 0.04$ \\
+Attn.\ Entropy (nats) & Transformer & $1.35 \pm 0.08$ & $1.37 \pm 0.09$ & $1.01 \pm 0.09$ & $1.36 \pm 0.07$ & $1.11 \pm 0.16$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
