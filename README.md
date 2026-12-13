@@ -1,5 +1,9 @@
 # Neural Network Simulation of Human Mental Illness
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25159925.svg)](https://doi.org/10.5281/zenodo.25159925)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/MrCodeBS/neurosim-mental-illness)](https://github.com/MrCodeBS/neurosim-mental-illness/releases/tag/v1.0.0)
+
 **Simulating Cognitive & Behavioral Changes via Neurocomputationally Parameterized Artificial Neural Networks**
 
 An end-to-end computational psychiatry research codebase, multi-seed experimental pipeline, statistical analysis suite, extended mechanistic studies, and academic LaTeX manuscript exploring how simulated neurochemical imbalances, E/I inhibitory deficits, reward-pathway disruptions, and synaptic pruning alter decision-making, reinforcement learning, and ANN weight distributions across five phenotypes:
