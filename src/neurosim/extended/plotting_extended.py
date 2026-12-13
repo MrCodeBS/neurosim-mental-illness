@@ -370,3 +370,134 @@ def plot_fig11_rnn_vs_transformer(
 
     fig.tight_layout()
     _save_fig(fig, out_dir, "fig11_rnn_vs_transformer")
+
+
+def plot_fig12_inner_voice(
+    regime_df: pd.DataFrame,
+    sweep_df: pd.DataFrame,
+    recovery_df: pd.DataFrame,
+    out_dir: Path,
+) -> None:
+    """Figure 12: Dual-Model 'Inner Voice', Corollary-Discharge Failure & 3-Architecture Comparison."""
+    _configure_style()
+    fig, axes = plt.subplots(2, 2, figsize=(13.4, 9.0))
+
+    arch_meta = [
+        ("EI_RNN", "E/I RNN", "#2B5C8F"),
+        ("Causal_Transformer", "Causal Transformer", "#E07A5F"),
+        ("Selective_SSM", "Selective SSM", "#2E8B57"),
+    ]
+
+    # Panel A: Reality Accuracy across 5 Clinical Inner-Voice Regimes
+    ax = axes[0, 0]
+    regime_specs = [
+        ("no_voice", 1.0, "No Voice\n(Base)"),
+        ("supportive", 1.0, "Supportive\n($g_{\\mathrm{CD}}=1$)"),
+        ("ruminative", 0.0, "Ruminative\n($g_{\\mathrm{CD}}=0$)"),
+        ("intrusive", 0.0, "Intrusive\n($g_{\\mathrm{CD}}=0$)"),
+        ("hallucinatory", 0.0, "Halluc.\n($g_{\\mathrm{CD}}=0$)"),
+    ]
+    x = np.arange(len(regime_specs))
+    w = 0.25
+    for idx, (arch_key, arch_lbl, col) in enumerate(arch_meta):
+        ms, cis = [], []
+        for reg, gcd, _ in regime_specs:
+            s = regime_df[
+                (regime_df["architecture"] == arch_key)
+                & (regime_df["regime"] == reg)
+                & (np.isclose(regime_df["g_cd"], gcd))
+            ]["reality_acc"]
+            ms.append(float(s.mean()))
+            cis.append(float(s.std() / np.sqrt(max(1, len(s))) * 1.96))
+        offset = (idx - 1) * w
+        ax.bar(x + offset, ms, w, yerr=cis, capsize=2.5, label=arch_lbl, color=col, alpha=0.90)
+
+    ax.axhline(0.25, color="gray", linestyle=":", linewidth=1.0, label="Chance (0.25)")
+    ax.set_xticks(x)
+    ax.set_xticklabels([r[2] for r in regime_specs])
+    ax.set_ylim(0.15, 1.15)
+    ax.set_ylabel("Reality Accuracy")
+    ax.set_title("A. Dual-Model Executive Performance Across Inner-Voice Regimes")
+    ax.legend(loc="upper right", ncol=2, frameon=True, fontsize=8.0)
+
+    # Panel B: Corollary-Discharge Phase Curve (Hallucinatory Regime, g_CD: 1.0 -> 0.0)
+    ax = axes[0, 1]
+    g_vals = sorted(sweep_df["g_cd"].unique(), reverse=True)
+    for arch_key, arch_lbl, col in arch_meta:
+        sub = sweep_df[sweep_df["architecture"] == arch_key]
+        acc_m, acc_c, ob_m, ob_c = [], [], [], []
+        for g in g_vals:
+            sg = sub[np.isclose(sub["g_cd"], g)]
+            acc_m.append(float(sg["reality_acc"].mean()))
+            acc_c.append(float(sg["reality_acc"].std() / np.sqrt(max(1, len(sg))) * 1.96))
+            ob_m.append(float(sg["voice_obedience"].mean()))
+            ob_c.append(float(sg["voice_obedience"].std() / np.sqrt(max(1, len(sg))) * 1.96))
+        ax.errorbar(g_vals, acc_m, yerr=acc_c, marker="o", capsize=3, color=col, linewidth=2.0, label=f"{arch_lbl} Acc.")
+        ax.errorbar(g_vals, ob_m, yerr=ob_c, marker="s", linestyle="--", capsize=3, color=col, linewidth=1.7, alpha=0.85, label=f"{arch_lbl} Obey")
+
+    ax.invert_xaxis()
+    ax.set_ylim(0.0, 1.18)
+    ax.set_xlabel("Corollary-Discharge Tag Strength $g_{\\mathrm{CD}}$ (1.0 = Intact $\\rightarrow$ 0.0 = Collapsed)")
+    ax.set_ylabel("Probability / Rate")
+    ax.set_title("B. Corollary-Discharge Collapse & Hallucination Obedience")
+    ax.legend(loc="upper center", ncol=3, frameon=True, fontsize=7.4)
+
+    # Panel C: Native Internal Hijack Index Across g_CD + Token-Order Asymmetry Annotation
+    ax = axes[1, 0]
+    order_lines = []
+    for arch_key, arch_lbl, col in arch_meta:
+        sub = sweep_df[sweep_df["architecture"] == arch_key]
+        h_m, h_c = [], []
+        for g in g_vals:
+            sg = sub[np.isclose(sub["g_cd"], g)]
+            h_m.append(float(sg["hijack_index"].mean()))
+            h_c.append(float(sg["hijack_index"].std() / np.sqrt(max(1, len(sg))) * 1.96))
+        ax.errorbar(g_vals, h_m, yerr=h_c, marker="^", capsize=3, color=col, linewidth=2.1, label=arch_lbl)
+
+        s0 = sub[np.isclose(sub["g_cd"], 0.0)]
+        ob_ef = float(s0["obedience_ext_first"].mean())
+        ob_vf = float(s0["obedience_voice_first"].mean())
+        order_lines.append(f"{arch_lbl}: E$\\rightarrow$V {ob_ef:.2f} vs V$\\rightarrow$E {ob_vf:.2f}")
+
+    ax.invert_xaxis()
+    ax.axhline(0.50, color="gray", linestyle=":", linewidth=1.0, label="50/50 Parity")
+    ax.set_ylim(0.10, 0.92)
+    ax.set_xlabel("Corollary-Discharge Tag Strength $g_{\\mathrm{CD}}$ (1.0 $\\rightarrow$ 0.0)")
+    ax.set_ylabel("Native Hijack Share ($\\mathrm{Voice} / [\\mathrm{Ext}+\\mathrm{Voice}]$)")
+    ax.set_title("C. Architecture-Native Executive Hijack (Attn / State Write / $\\|\\Delta h_{\\mathrm{eff}}\\|$)")
+    ax.legend(loc="upper left", frameon=True, fontsize=8.0)
+    ax.text(
+        0.98,
+        0.04,
+        "Order Asymmetry at $g_{\\mathrm{CD}}=0$ (Obey):\n" + "\n".join(order_lines),
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=7.6,
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "white", "edgecolor": "#CCCCCC", "alpha": 0.92},
+    )
+
+    # Panel D: In Silico Grounding & Antipsychotic Gate Restoration
+    ax = axes[1, 1]
+    arm_order = ["Untreated (g=0.0)", "Gate Restored (g=0.85)", "Partial + CBT (g=0.45)"]
+    arm_short = ["Untreated\n($g_{\\mathrm{CD}}=0.0$)", "Gate Restored\n($g_{\\mathrm{CD}}=0.85$)", "Partial Gate + CBT\n($g_{\\mathrm{CD}}=0.45$)"]
+    x_d = np.arange(len(arm_order))
+    for idx, (arch_key, arch_lbl, col) in enumerate(arch_meta):
+        ms, cis = [], []
+        for arm in arm_order:
+            s = recovery_df[(recovery_df["architecture"] == arch_key) & (recovery_df["arm"] == arm)]["reality_acc"]
+            ms.append(float(s.mean()))
+            cis.append(float(s.std() / np.sqrt(max(1, len(s))) * 1.96))
+        offset = (idx - 1) * w
+        ax.bar(x_d + offset, ms, w, yerr=cis, capsize=3, label=arch_lbl, color=col, alpha=0.90)
+
+    ax.axhline(0.25, color="gray", linestyle=":", linewidth=1.0)
+    ax.set_xticks(x_d)
+    ax.set_xticklabels(arm_short)
+    ax.set_ylim(0.15, 1.08)
+    ax.set_ylabel("Reality Accuracy (Hallucinatory Regime)")
+    ax.set_title("D. Corollary-Discharge Gate Restoration & Metacognitive CBT")
+    ax.legend(loc="lower right", frameon=True, fontsize=8.0)
+
+    fig.tight_layout()
+    _save_fig(fig, out_dir, "fig12_inner_voice")

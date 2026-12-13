@@ -5,6 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from neurosim.extended.benchmarks_scaling import run_igt_task, run_scaling_study, run_wcst_task
+from neurosim.extended.inner_voice import (
+    EIExecutiveRNN,
+    InnerVoiceGRU,
+    SelectiveSSMExecutive,
+    TransformerExecutive,
+    run_study6_inner_voice,
+)
 from neurosim.extended.parameter_recovery import run_parameter_recovery_study
 from neurosim.extended.phase_landscapes import run_phase_landscapes_study
 from neurosim.extended.therapy import run_therapy_recovery_study
@@ -56,11 +63,13 @@ def test_extended_artifacts_exist_after_run() -> None:
         "fig9_igt_wcst_scaling.png",
         "fig10_parameter_recovery.png",
         "fig11_rnn_vs_transformer.png",
+        "fig12_inner_voice.png",
     ):
         assert (fig_dir / name).exists()
         assert (fig_dir / name.replace(".png", ".pdf")).exists()
     assert (root / "paper" / "tables" / "table_extended.tex").exists()
     assert (root / "paper" / "tables" / "table_transformer.tex").exists()
+    assert (root / "paper" / "tables" / "table_inner_voice.tex").exists()
 
 
 def test_study5_transformer_smoke() -> None:
@@ -85,3 +94,25 @@ def test_study5_transformer_smoke() -> None:
     comp_df, cf_df = run_study5_rnn_vs_transformer(n_seeds=1, fast_mode=True)
     assert len(comp_df) == 10  # 2 architectures x 5 phenotypes
     assert len(cf_df) == 20    # 4 lesions x 5 levels
+
+
+def test_study6_inner_voice_smoke() -> None:
+    import torch
+
+    voice = InnerVoiceGRU()
+    prev_obs = torch.randn(2, 4, 5)
+    v_logits, v_h = voice.forward_sequence(prev_obs)
+    assert v_logits.shape == (2, 4, 4)
+    assert v_h.shape == (2, 4, 32)
+
+    x = torch.randn(2, 12, 8)
+    for model in (EIExecutiveRNN(), TransformerExecutive(), SelectiveSSMExecutive()):
+        act, src, info = model(x, add_noise=False)
+        assert act.shape == (2, 12, 4)
+        assert src.shape == (2, 12, 2)
+        assert "attn" in info or "token_activity" in info
+
+    reg_df, swp_df, rec_df = run_study6_inner_voice(n_seeds=1, fast_mode=True)
+    assert len(reg_df) == 27  # 3 archs x (1 no_voice + 4 regimes x 2 g_cd)
+    assert len(swp_df) == 18  # 3 archs x 6 g_cd levels
+    assert len(rec_df) == 9   # 3 archs x 3 recovery arms
